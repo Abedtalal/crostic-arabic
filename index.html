@@ -5,7 +5,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>كروستيك العربية | CROSTIC ARABIC — لعبة فك الكلمات والعبارات السرية</title>
-  <!-- خط القاهرة وتجوال لدعم مثالي للغة العربية -->
+  <!-- خطوط عربية عصرية متناسقة للعناوين والواجهة ولوحة المفاتيح + بدائل أوفلاين احترافية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <!-- تنسيقات مدمجة بالكامل للعمل بدون إنترنت 100% (Offline Ready) -->
   <style>
 /* === Offline Embedded Tailwind CSS Base & Utilities === */
@@ -652,15 +655,100 @@
       user-select: none;
       touch-action: manipulation;
     }
+    :root {
+      --font-display: 'Alexandria', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      --font-ui: 'IBM Plex Sans Arabic', 'Alexandria', 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+      --font-quote: 'Alexandria', 'Amiri', 'Cairo', serif;
+      --font-num: 'Rubik', 'Alexandria', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    html {
+      font-size: 16px;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+
     body {
-      font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-family: var(--font-ui);
       background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 50%, #eff6ff 100%);
       min-height: 100vh;
       overflow-x: hidden;
+      letter-spacing: 0;
+      line-height: 1.55;
     }
     .dark body {
       background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #172554 100%);
       color: #f8fafc;
+    }
+
+    /* تدرج بصري عصري للعناوين والأزرار والبطاقات */
+    h1, h2, h3, h4, .font-black, .font-extrabold {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      line-height: 1.25 !important;
+      padding-bottom: 0.1em;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-display);
+    }
+
+    /* شريط السؤال والحكمة السرية بتنسيق قرائي مريح */
+    #app main,
+    #app section {
+      font-family: var(--font-ui);
+    }
+
+    /* تحسين خط الحروف والأرقام داخل المربعات */
+    .letter-cell .char-val {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #1e293b;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quote-cell .char-val {
+      font-family: var(--font-quote);
+      font-weight: 800;
+    }
+    .letter-cell .num-val {
+      font-family: var(--font-num);
+      font-size: 0.65rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #64748b;
+      line-height: 1;
+      border-top: 1px solid #e2e8f0;
+      width: 85%;
+      text-align: center;
+      padding-top: 2px;
+    }
+
+    /* تحسين خط لوحة المفاتيح العربية */
+    .kb-key {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+    .kb-key span {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* تنسيق الأرقام والعدادات لتكون متوازنة وثابتة العرض */
+    #play-timer-badge,
+    .tabular-nums {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
     }
     /* شريط التمرير */
     ::-webkit-scrollbar {
@@ -709,29 +797,11 @@
         height: 38px !important;
       }
     }
-    .letter-cell .char-val {
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1.1;
-      color: #1e293b;
-      height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+
     .dark .letter-cell .char-val {
       color: #f8fafc;
     }
-    .letter-cell .num-val {
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: #64748b;
-      line-height: 1;
-      border-top: 1px solid #e2e8f0;
-      width: 85%;
-      text-align: center;
-      padding-top: 2px;
-    }
+
     .dark .letter-cell .num-val {
       color: #94a3b8;
       border-top-color: #334155;
@@ -2633,10 +2703,10 @@ div[style*="z-index: 2147483647"],
                   ${icons.sparkles}
                   <span>100 مرحلة من الحكم والألغاز العربية</span>
                 </div>
-                <h1 class="text-4xl sm:text-5xl font-black bg-gradient-to-l from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent tracking-tight leading-tight pt-1">
+                <h1 class="text-4xl sm:text-5xl font-black bg-gradient-to-l from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent py-1.5 drop-shadow-xs">
                   كروستيك العربية
                 </h1>
-                <p class="text-[11px] font-extrabold text-slate-400 dark:text-slate-500 tracking-[0.25em] uppercase">
+                <p style="font-family: var(--font-num);" class="text-[11px] font-bold text-slate-400 dark:text-slate-500 tracking-[0.28em] uppercase">
                   CROSTIC ARABIC
                 </p>
               </div>
