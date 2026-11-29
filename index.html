@@ -647,6 +647,82 @@
     .dark .dark\:text-slate-300 { color: #cbd5e1; }
     .dark .dark\:text-slate-600 { color: #475569; }
 
+  
+    /* === Vibrant Contrasting Category Cards with Float & Shimmer === */
+    @keyframes catFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes catShineSweep {
+      0% { transform: translateX(135%) skewX(-22deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      45% { transform: translateX(-165%) skewX(-22deg); opacity: 0; }
+      100% { transform: translateX(-165%) skewX(-22deg); opacity: 0; }
+    }
+    @keyframes catIconPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(-3deg); }
+    }
+    .cat-vibrant-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      animation: catFloat 4.2s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .cat-vibrant-card:nth-child(1) { animation-delay: 0s; }
+    .cat-vibrant-card:nth-child(2) { animation-delay: 0.45s; }
+    .cat-vibrant-card:nth-child(3) { animation-delay: 0.9s; }
+    .cat-vibrant-card:nth-child(4) { animation-delay: 1.35s; }
+    .cat-vibrant-card:nth-child(5) { animation-delay: 1.8s; }
+
+    .cat-vibrant-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(0, 0, 0, 0.14) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .cat-vibrant-card::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 55%;
+      height: 140%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: translateX(135%) skewX(-22deg);
+      animation: catShineSweep 4.8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .cat-vibrant-card:nth-child(1)::after { animation-delay: 0.2s; }
+    .cat-vibrant-card:nth-child(2)::after { animation-delay: 1.0s; }
+    .cat-vibrant-card:nth-child(3)::after { animation-delay: 1.8s; }
+    .cat-vibrant-card:nth-child(4)::after { animation-delay: 2.6s; }
+    .cat-vibrant-card:nth-child(5)::after { animation-delay: 3.4s; }
+
+    .cat-vibrant-card:hover {
+      animation-play-state: paused;
+      transform: translateY(-6px) scale(1.04);
+      filter: brightness(1.06);
+    }
+    .cat-vibrant-card:active {
+      transform: scale(0.96);
+    }
+    .cat-vibrant-icon {
+      animation: catIconPulse 3.4s ease-in-out infinite;
+    }
+    .cat-vibrant-card:nth-child(even) .cat-vibrant-icon {
+      animation-delay: 0.7s;
+    }
+
   </style>
   <style>
     * {
@@ -3043,40 +3119,84 @@ div[style*="z-index: 2147483647"],
               </div>
             </div>
 
-            <!-- شبكة الأقسام المتراصة بجانب بعضها البعض (3 أعمدة على الهاتف، 5 على الشاشات الأكبر) -->
+            <!-- شبكة الأقسام الملونة المتباينة مع حركة ولمعان -->
             <div class="cat-card-grid">
               ${categories.map(cat => {
                 const done = GameState.getCategoryCompletedCount(cat.id);
                 const stars = GameState.getCategoryStarsCount(cat.id);
                 const pct = Math.round((done / 50) * 100);
+                const palettes = {
+                  cars: {
+                    bg: 'linear-gradient(145deg, #ff2a5f 0%, #e11d48 52%, #881337 100%)',
+                    border: '#fda4af',
+                    glow: '0 10px 24px -6px rgba(225, 29, 72, 0.55)',
+                    orb: 'rgba(255, 228, 230, 0.22)',
+                    btnText: '#be123c'
+                  },
+                  sports: {
+                    bg: 'linear-gradient(145deg, #10b981 0%, #059669 52%, #064e3b 100%)',
+                    border: '#6ee7b7',
+                    glow: '0 10px 24px -6px rgba(5, 150, 105, 0.55)',
+                    orb: 'rgba(209, 250, 229, 0.22)',
+                    btnText: '#047857'
+                  },
+                  arts: {
+                    bg: 'linear-gradient(145deg, #a855f7 0%, #7c3aed 52%, #4c1d95 100%)',
+                    border: '#d8b4fe',
+                    glow: '0 10px 24px -6px rgba(124, 58, 237, 0.55)',
+                    orb: 'rgba(243, 232, 255, 0.22)',
+                    btnText: '#6d28d9'
+                  },
+                  music: {
+                    bg: 'linear-gradient(145deg, #f59e0b 0%, #ea580c 52%, #9a3412 100%)',
+                    border: '#fde68a',
+                    glow: '0 10px 24px -6px rgba(234, 88, 12, 0.55)',
+                    orb: 'rgba(254, 243, 199, 0.24)',
+                    btnText: '#c2410c'
+                  },
+                  gaming: {
+                    bg: 'linear-gradient(145deg, #06b6d4 0%, #2563eb 52%, #1e3a8a 100%)',
+                    border: '#7dd3fc',
+                    glow: '0 10px 24px -6px rgba(37, 99, 235, 0.55)',
+                    orb: 'rgba(224, 242, 254, 0.24)',
+                    btnText: '#1d4ed8'
+                  }
+                };
+                const pal = palettes[cat.id] || palettes.gaming;
                 return `
                   <button onclick="GameController.openCategoryPage('${cat.id}')"
-                    class="group relative p-3 sm:p-4 rounded-3xl bg-white/95 dark:bg-slate-800/95 border-2 ${cat.border} shadow-md hover:shadow-xl hover:scale-[1.03] active:scale-[0.97] transition-all flex flex-col items-center justify-between text-center overflow-hidden">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ${cat.grad} text-white flex items-center justify-center text-3xl sm:text-4xl shadow-md mb-2 group-hover:scale-110 transition-transform">
-                      ${cat.icon}
+                    style="background: ${pal.bg}; border-color: ${pal.border}; box-shadow: ${pal.glow};"
+                    class="cat-vibrant-card group p-3 sm:p-4 rounded-3xl border-2 text-white flex flex-col items-center justify-between text-center">
+                    <!-- دوائر إضاءة خلفية ناعمة -->
+                    <span style="background: ${pal.orb};" class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full blur-md"></span>
+                    <span style="background: ${pal.orb};" class="pointer-events-none absolute -bottom-7 -left-7 w-20 h-20 rounded-full blur-md"></span>
+
+                    <!-- حاوية الأيقونة الزجاجية -->
+                    <div class="cat-vibrant-icon relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-3xl sm:text-4xl shadow-inner mb-2 group-hover:scale-110 transition-transform">
+                      <span class="drop-shadow-md">${cat.icon}</span>
                     </div>
 
-                    <div class="w-full space-y-0.5">
-                      <div class="font-black text-sm sm:text-base text-slate-800 dark:text-white leading-tight">
+                    <div class="relative z-10 w-full space-y-0.5">
+                      <div class="font-black text-sm sm:text-base text-white drop-shadow-xs leading-tight">
                         ${cat.name}
                       </div>
-                      <div class="text-[10px] font-bold text-slate-400">
+                      <div class="text-[10px] font-extrabold text-white/85">
                         50 مرحلة
                       </div>
                     </div>
 
-                    <!-- شريط تقدم مصغر داخل بطاقة الفئة -->
-                    <div class="w-full mt-2.5 space-y-1">
-                      <div class="flex items-center justify-between text-[10px] font-extrabold">
-                        <span class="text-amber-500">⭐ ${stars}</span>
-                        <span class="text-purple-600 dark:text-purple-300">${done}/50</span>
+                    <!-- شريط تقدم عالي التباين داخل بطاقة الفئة -->
+                    <div class="relative z-10 w-full mt-2.5 space-y-1">
+                      <div class="flex items-center justify-between text-[10px] font-black">
+                        <span class="text-amber-200 drop-shadow-xs">⭐ ${stars}</span>
+                        <span class="text-white">${done}/50</span>
                       </div>
-                      <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-l ${cat.grad} rounded-full transition-all" style="width: ${Math.max(6, pct)}%"></div>
+                      <div class="w-full h-1.5 bg-black/25 rounded-full overflow-hidden p-[1px]">
+                        <div class="h-full bg-white rounded-full transition-all shadow-xs" style="width: ${Math.max(8, pct)}%"></div>
                       </div>
                     </div>
 
-                    <span class="mt-2.5 w-full py-1.5 rounded-xl bg-gradient-to-l ${cat.grad} text-white text-[11px] font-black shadow-xs">
+                    <span style="color: ${pal.btnText};" class="relative z-10 mt-2.5 w-full py-1.5 rounded-xl bg-white/95 group-hover:bg-white text-[11px] font-black shadow-md transition-colors">
                       المراحل ◀
                     </span>
                   </button>
