@@ -789,6 +789,81 @@
       animation: homeIconPulse 3.4s ease-in-out infinite;
     }
 
+    /* === Top Header, Badge, Puzzle Preview & Footer Vibrant Shimmer === */
+    @keyframes topHeaderFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes topShineSweep {
+      0% { transform: translateX(145%) skewX(-22deg); opacity: 0; }
+      14% { opacity: 0.72; }
+      46% { transform: translateX(-175%) skewX(-22deg); opacity: 0; }
+      100% { transform: translateX(-175%) skewX(-22deg); opacity: 0; }
+    }
+    .top-vibrant-shell {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      animation: topHeaderFloat 4.6s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .top-vibrant-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.12) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .top-vibrant-shell::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 52%;
+      height: 140%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.52) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: translateX(145%) skewX(-22deg);
+      animation: topShineSweep 5.2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .top-pill-vibrant {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+    .top-pill-vibrant::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 60%;
+      height: 140%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.58) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: translateX(145%) skewX(-22deg);
+      animation: topShineSweep 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .top-pill-vibrant:hover {
+      transform: translateY(-2px) scale(1.05);
+      filter: brightness(1.06);
+    }
+    .top-pill-vibrant:active {
+      transform: scale(0.95);
+    }
+
   </style>
   <style>
     * {
@@ -2824,47 +2899,62 @@ div[style*="z-index: 2147483647"],
             <div class="pointer-events-none absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-purple-400/20 dark:bg-purple-600/15 blur-3xl"></div>
             <div class="pointer-events-none absolute -bottom-24 right-1/4 w-64 h-64 rounded-full bg-indigo-400/15 dark:bg-indigo-600/15 blur-3xl"></div>
 
-            <!-- 1. الشريط العلوي المتوازن (بطاقة اللاعب + كبسولات الموارد) -->
-            <header class="relative z-10 max-w-md mx-auto w-full flex items-center justify-between gap-2 home-card-glass rounded-3xl p-2 px-3">
+            <!-- 1. الشريط العلوي المتألق (بطاقة اللاعب + كبسولات الموارد الملونة مع لمعان وحركة) -->
+            <header
+              style="background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 52%, #1d4ed8 100%); border-color: #c4b5fd; box-shadow: 0 12px 26px -6px rgba(79, 70, 229, 0.52);"
+              class="top-vibrant-shell relative z-10 max-w-md mx-auto w-full flex items-center justify-between gap-2 rounded-3xl border-2 p-2 px-3 text-white">
+              <span style="background: rgba(243, 232, 255, 0.24);" class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full blur-md"></span>
+              <span style="background: rgba(191, 219, 254, 0.22);" class="pointer-events-none absolute -bottom-6 -left-6 w-20 h-20 rounded-full blur-md"></span>
+
               <button onclick="GameController.openLevelsInfoModal()" title="اضغط لعرض جميع المستويات العشرة"
-                class="group flex items-center gap-2.5 text-right flex-1 min-w-0 p-1 rounded-2xl hover:bg-purple-50/70 dark:hover:bg-slate-700/50 transition">
-                <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-tr ${lvlInfo.color} flex items-center justify-center shadow-md shadow-purple-500/20 flex-shrink-0 group-hover:scale-105 transition-transform">
+                class="relative z-10 group flex items-center gap-2.5 text-right flex-1 min-w-0 p-1 rounded-2xl hover:bg-white/15 transition">
+                <div class="home-vibrant-icon relative w-11 h-11 rounded-2xl bg-gradient-to-tr ${lvlInfo.color} border border-white/45 flex items-center justify-center shadow-md flex-shrink-0 group-hover:scale-105 transition-transform">
                   <span class="text-xl drop-shadow">${lvlInfo.badge}</span>
-                  <span class="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[9px] font-black border border-white dark:border-slate-800 tabular-nums">
+                  <span class="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-full bg-slate-900 text-amber-300 text-[9px] font-black border border-white/80 tabular-nums shadow-xs">
                     Lv.${lvlInfo.level}
                   </span>
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-1">
-                    <span class="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100 truncate">
+                    <span class="text-xs sm:text-sm font-black text-white drop-shadow-xs truncate">
                       ${lvlInfo.title}
                     </span>
-                    <span class="text-[10px] font-extrabold text-purple-600 dark:text-purple-300 whitespace-nowrap tabular-nums">
+                    <span class="text-[10px] font-black text-amber-200 whitespace-nowrap tabular-nums">
                       ${lvlInfo.isMax ? `${prog.xp} XP` : `${prog.xp}/${lvlInfo.nextMinXp}`}
                     </span>
                   </div>
-                  <div class="w-full h-1.5 bg-slate-200/80 dark:bg-slate-700 rounded-full overflow-hidden mt-1">
-                    <div class="h-full bg-gradient-to-l ${lvlInfo.color} rounded-full transition-all duration-500" style="width: ${lvlInfo.progressPct}%"></div>
+                  <div class="w-full h-1.5 bg-black/25 rounded-full overflow-hidden mt-1 p-[1px]">
+                    <div class="h-full bg-gradient-to-l from-amber-300 via-yellow-200 to-white rounded-full transition-all duration-500" style="width: ${lvlInfo.progressPct}%"></div>
                   </div>
-                  <div class="text-[9px] font-bold text-slate-400 dark:text-slate-400 mt-0.5 truncate">
+                  <div class="text-[9px] font-extrabold text-indigo-100 mt-0.5 truncate">
                     ${lvlInfo.isMax ? 'القمة العليا (10/10) 👑' : `التالي: ${lvlInfo.nextTitle} (${lvlInfo.xpRemaining} XP)`}
                   </div>
                 </div>
               </button>
 
-              <div class="flex items-center gap-1.5 flex-shrink-0">
-                <div class="flex items-center gap-1 bg-amber-50/95 dark:bg-amber-950/70 border border-amber-200/80 dark:border-amber-800/70 px-2.5 py-1.5 rounded-2xl">
-                  ${icons.star}
-                  <span class="font-black text-amber-700 dark:text-amber-300 text-xs tabular-nums">${totalStars}</span>
+              <div class="relative z-10 flex items-center gap-1.5 flex-shrink-0">
+                <!-- كبسولة النجوم (ذهبي متوهج) -->
+                <div
+                  style="background: linear-gradient(145deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%); border-color: #fef08a; box-shadow: 0 4px 12px -2px rgba(245, 158, 11, 0.55); animation-delay: 0.3s;"
+                  class="top-pill-vibrant flex items-center gap-1 border px-2.5 py-1.5 rounded-2xl text-white">
+                  <svg class="w-4 h-4 text-white fill-white drop-shadow-xs" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <span class="font-black text-white text-xs tabular-nums drop-shadow-xs">${totalStars}</span>
                 </div>
-                <div class="flex items-center gap-1 bg-purple-50/95 dark:bg-purple-950/70 border border-purple-200/80 dark:border-purple-800/70 px-2.5 py-1.5 rounded-2xl">
-                  ${icons.bulb}
-                  <span class="font-black text-purple-700 dark:text-purple-300 text-xs tabular-nums">${prog.hints}</span>
+
+                <!-- كبسولة التلميحات (وردي فوشيا ساطع) -->
+                <div
+                  style="background: linear-gradient(145deg, #f43f5e 0%, #db2777 55%, #9d174d 100%); border-color: #fbcfe8; box-shadow: 0 4px 12px -2px rgba(219, 39, 119, 0.55); animation-delay: 1.1s;"
+                  class="top-pill-vibrant flex items-center gap-1 border px-2.5 py-1.5 rounded-2xl text-white">
+                  <svg class="w-4 h-4 text-amber-200 fill-amber-200/30 drop-shadow-xs" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+                  <span class="font-black text-white text-xs tabular-nums drop-shadow-xs">${prog.hints}</span>
                 </div>
+
+                <!-- زر الإعدادات (سماوي فيروزي لامع) -->
                 <button onclick="GameController.openSettings()"
-                  class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-slate-100/90 dark:bg-slate-700/90 hover:bg-purple-100 dark:hover:bg-slate-600 flex items-center justify-center transition active:scale-95 border border-slate-200/70 dark:border-slate-600"
+                  style="background: linear-gradient(145deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%); border-color: #bae6fd; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.55); animation-delay: 1.9s;"
+                  class="top-pill-vibrant w-9 h-9 sm:w-10 sm:h-10 rounded-2xl border flex items-center justify-center text-white"
                   title="الإعدادات">
-                  ${icons.settings}
+                  <svg class="w-5 h-5 text-white drop-shadow-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 </button>
               </div>
             </header>
@@ -2873,9 +2963,11 @@ div[style*="z-index: 2147483647"],
             <main class="relative z-10 my-auto py-3 space-y-4 max-w-md mx-auto w-full">
               <!-- الهوية البصرية والشعار -->
               <div class="text-center space-y-1">
-                <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full home-card-glass text-purple-700 dark:text-purple-300 font-bold text-[11px]">
-                  ${icons.sparkles}
-                  <span>رحلة الذكاء اللغوي والحكم العربية</span>
+                <div
+                  style="background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #4f46e5 100%); border-color: #f5d0fe; box-shadow: 0 6px 16px -4px rgba(139, 92, 246, 0.45);"
+                  class="top-pill-vibrant inline-flex items-center gap-1.5 px-4 py-1 rounded-full border text-white font-black text-[11px] shadow-sm">
+                  <svg class="w-4 h-4 text-amber-200 drop-shadow-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                  <span class="drop-shadow-xs">رحلة الذكاء اللغوي والحكم العربية</span>
                 </div>
                 <h1 class="text-4xl sm:text-5xl font-black bg-gradient-to-l from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent pt-1 pb-0.5 drop-shadow-xs">
                   كروستيك العربية
@@ -2885,17 +2977,22 @@ div[style*="z-index: 2147483647"],
                 </p>
               </div>
 
-              <!-- بطاقة اللغز المصغرة + مؤشر التقدم العام -->
-              <div class="home-card-glass rounded-3xl p-4 space-y-3 home-hero-float">
-                <div class="flex items-center justify-between text-xs font-extrabold">
-                  <span class="text-slate-600 dark:text-slate-300">فك الشفرة واكتشف الحكمة</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-purple-100/90 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300 text-[11px] tabular-nums">
+              <!-- بطاقة اللغز المصغرة المتوهجة + مؤشر التقدم العام -->
+              <div
+                style="background: linear-gradient(145deg, #312e81 0%, #581c87 52%, #831843 100%); border-color: #e9d5ff; box-shadow: 0 12px 28px -6px rgba(88, 28, 135, 0.5); animation-delay: 0.6s;"
+                class="top-vibrant-shell rounded-3xl border-2 p-4 space-y-3 text-white">
+                <span style="background: rgba(244, 114, 182, 0.24);" class="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full blur-md"></span>
+                <span style="background: rgba(129, 140, 248, 0.24);" class="pointer-events-none absolute -bottom-8 -left-8 w-24 h-24 rounded-full blur-md"></span>
+
+                <div class="relative z-10 flex items-center justify-between text-xs font-black">
+                  <span class="text-purple-100 drop-shadow-xs">✨ فك الشفرة واكتشف الحكمة</span>
+                  <span style="color: #6b21a8;" class="px-3 py-0.5 rounded-full bg-white/95 text-[11px] font-black shadow-xs tabular-nums">
                     ${completedCount} / 100 مرحلة
                   </span>
                 </div>
 
                 <!-- بلاطات الحروف التوضيحية -->
-                <div class="flex justify-center items-center gap-1.5 py-0.5">
+                <div class="relative z-10 flex justify-center items-center gap-1.5 py-0.5">
                   ${[
                     { c: 'ا', n: 4, s: true },
                     { c: 'ل', n: 7, s: true },
@@ -2903,7 +3000,7 @@ div[style*="z-index: 2147483647"],
                     { c: 'ل', n: 7, s: true },
                     { c: 'م', n: 9, s: true }
                   ].map(item => `
-                    <div class="letter-cell solved-cell !w-8 !h-10 sm:!w-9 sm:!h-11">
+                    <div class="letter-cell solved-cell !w-8 !h-10 sm:!w-9 sm:!h-11 shadow-md">
                       <span class="char-val !text-sm">${item.c}</span>
                       <span class="num-val !text-[10px]">${item.n}</span>
                     </div>
@@ -2914,15 +3011,15 @@ div[style*="z-index: 2147483647"],
                     { c: 'و', n: 1 },
                     { c: 'ر', n: 8 }
                   ].map(item => `
-                    <div class="letter-cell ${item.active ? 'active-cell' : 'same-num-cell'} !w-8 !h-10 sm:!w-9 sm:!h-11">
+                    <div class="letter-cell ${item.active ? 'active-cell' : 'same-num-cell'} !w-8 !h-10 sm:!w-9 sm:!h-11 shadow-md">
                       <span class="char-val !text-sm">${item.c}</span>
                       <span class="num-val !text-[10px]">${item.n}</span>
                     </div>
                   `).join('')}
                 </div>
 
-                <div class="w-full h-2 bg-slate-100 dark:bg-slate-700/80 rounded-full overflow-hidden">
-                  <div class="h-full bg-gradient-to-l from-pink-500 via-purple-500 to-indigo-500 rounded-full transition-all duration-500" style="width: ${Math.max(4, completionPct)}%"></div>
+                <div class="relative z-10 w-full h-2 bg-black/25 rounded-full overflow-hidden p-[1px]">
+                  <div class="h-full bg-gradient-to-l from-amber-300 via-pink-300 to-white rounded-full transition-all duration-500 shadow-xs" style="width: ${Math.max(6, completionPct)}%"></div>
                 </div>
               </div>
 
