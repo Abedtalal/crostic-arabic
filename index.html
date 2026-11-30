@@ -869,7 +869,7 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
+      user-select: auto;
       touch-action: manipulation;
     }
     :root {
@@ -1163,6 +1163,86 @@
       border-color: #059669;
       color: #6ee7b7;
     }
+
+    /* === Vibrant Unified Menu & Modal Cards (Matching Home Screen Style) === */
+    .vibrant-header-bar {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 52%, #1d4ed8 100%);
+      border: 2px solid #c4b5fd;
+      box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.45);
+      color: #ffffff;
+    }
+    .vibrant-header-bar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(0, 0, 0, 0.12) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .vibrant-sub-tile {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .vibrant-sub-tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(0, 0, 0, 0.12) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .vibrant-sub-tile:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.03);
+      filter: brightness(1.06);
+    }
+    .vibrant-sub-tile:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    .dev-footer-vibrant {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 48%, #9d174d 100%);
+      border: 2px solid #f5d0fe;
+      box-shadow: 0 10px 24px -6px rgba(109, 40, 217, 0.48);
+      animation: topHeaderFloat 4.8s ease-in-out infinite;
+    }
+    .dev-footer-vibrant::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.14) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .dev-footer-vibrant::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 52%;
+      height: 140%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.48) 50%, rgba(255,255,255,0) 100%);
+      transform: translateX(145%) skewX(-22deg);
+      animation: topShineSweep 5.4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    /* السماح بالتقاط لقطة شاشة ونسخ النصوص دون أي قيود */
+    .allow-screenshot, body, #app {
+      -webkit-user-select: auto;
+      user-select: auto;
+    }
+    button, .letter-cell, .kb-key {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
 /* إخفاء شارة Netlify من أسفل الشاشة */
 a[href*="netlify.com"],
 div[style*="z-index: 2147483647"],
@@ -3153,15 +3233,27 @@ div[style*="z-index: 2147483647"],
               </div>
             </main>
 
-            <!-- 4. تذييل أنيق للمطور -->
-            <footer class="relative z-10 pt-2 text-center">
-              <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-2xl home-card-glass">
-                <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">
-                  تطوير: <span class="text-purple-600 dark:text-purple-400 font-black">م. AbedTalal</span>
-                </span>
-                <span class="text-slate-300 dark:text-slate-600">•</span>
+            <!-- 4. بطاقة المطور المتوهجة بستايل الواجهة الرئيسية -->
+            <footer class="relative z-10 pt-2 max-w-md mx-auto w-full">
+              <div class="dev-footer-vibrant rounded-3xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-white">
+                <span style="background: rgba(243, 232, 255, 0.22);" class="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full blur-md"></span>
+                <span style="background: rgba(251, 207, 232, 0.22);" class="pointer-events-none absolute -bottom-5 -left-5 w-16 h-16 rounded-full blur-md"></span>
+
+                <div class="relative z-10 flex items-center gap-2.5 min-w-0">
+                  <div class="home-vibrant-icon w-9 h-9 rounded-2xl bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-base shadow-inner flex-shrink-0">
+                    👨‍💻
+                  </div>
+                  <div class="text-right min-w-0">
+                    <div class="text-[10px] font-extrabold text-pink-200 leading-tight">تصميم وتطوير</div>
+                    <div class="text-xs sm:text-sm font-black text-white drop-shadow-xs truncate">
+                      م. عبد المهيمن السمري <span class="text-amber-200 font-extrabold">(AbedTalal)</span>
+                    </div>
+                  </div>
+                </div>
+
                 <a href="https://wa.me/972598195302" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-extrabold transition active:scale-95"
+                   style="background: linear-gradient(145deg, #10b981 0%, #059669 55%, #047857 100%); border-color: #a7f3d0; box-shadow: 0 4px 12px -2px rgba(5, 150, 105, 0.6);"
+                   class="top-pill-vibrant relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border text-white text-[11px] font-black flex-shrink-0"
                    dir="ltr">
                   ${icons.whatsapp}
                   <span>+972 59-819-5302</span>
@@ -3178,79 +3270,95 @@ div[style*="z-index: 2147483647"],
         const dailyLevels = PuzzleEngine.compiledDailyLevels;
 
         return `
-          <div class="flex-1 flex flex-col p-4 sm:p-6 space-y-4">
-            <!-- شريط العنوان -->
-            <div class="flex items-center justify-between bg-white dark:bg-slate-800 p-3.5 rounded-2xl shadow-sm border border-amber-200/80 dark:border-slate-700">
-              <button onclick="GameController.goHome()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 font-bold text-sm flex items-center gap-1.5">
+          <div class="relative flex-1 flex flex-col p-4 sm:p-6 space-y-4 overflow-hidden">
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-400/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-rose-400/20 blur-3xl"></div>
+
+            <!-- شريط العنوان المتوهج -->
+            <div class="vibrant-header-bar relative z-10 flex items-center justify-between p-3 rounded-3xl">
+              <button onclick="GameController.goHome()"
+                style="background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); border-color: #bae6fd;"
+                class="top-pill-vibrant relative z-10 px-3.5 py-2 rounded-2xl border font-black text-xs sm:text-sm text-white flex items-center gap-1.5 shadow-md">
                 <span>→</span>
                 <span>الرئيسية</span>
               </button>
-              <h2 class="text-base sm:text-lg font-black flex items-center gap-1.5">
-                <span>🔥 التحدي اليومي (50 يوماً)</span>
+              <h2 class="relative z-10 text-base sm:text-lg font-black text-white drop-shadow-xs flex items-center gap-1.5">
+                <span>🔥 التحدي اليومي</span>
               </h2>
-              <div class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-xs font-black">
-                ${status.completedCount}/50 مكتمل
+              <div
+                style="background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%); border-color: #fef08a;"
+                class="top-pill-vibrant relative z-10 px-3 py-1.5 rounded-2xl border text-white text-xs font-black tabular-nums shadow-md">
+                ${status.completedCount}/50 🏆
               </div>
             </div>
 
             <!-- بطاقة التحدي المتاح والعداد التنازلي 24 ساعة -->
-            <div class="bg-gradient-to-l from-amber-500 via-orange-600 to-rose-600 text-white p-4 sm:p-5 rounded-3xl shadow-lg space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+            <div
+              style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 52%, #be123c 100%); border-color: #fde68a; box-shadow: 0 12px 28px -6px rgba(234, 88, 12, 0.52);"
+              class="top-vibrant-shell relative z-10 text-white p-4 sm:p-5 rounded-3xl border-2 space-y-3">
+              <span style="background: rgba(254, 243, 199, 0.25);" class="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full blur-md"></span>
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-black">
-                    ⚡ مستوى أسطوري • 9 كلمات معجمية • بدون حروف مساعدة
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/20 border border-white/30 text-[11px] font-black">
+                    ⚡ مستوى أسطوري • 9 كلمات • بدون مساعدة
                   </span>
-                  <h3 class="text-xl font-black mt-1.5">
+                  <h3 class="text-xl font-black mt-1.5 drop-shadow-xs">
                     تحدي اليوم ${status.activeDay} متاح الآن!
                   </h3>
-                  <p class="text-xs opacity-90 mt-0.5">
-                    يُفتح تحدٍ جديد فائق الصعوبة تلقائياً كل 24 ساعة على مدار 50 يوماً
+                  <p class="text-xs text-amber-100 font-bold mt-0.5">
+                    يُفتح تحدٍ جديد تلقائياً كل 24 ساعة على مدار 50 يوماً
                   </p>
                 </div>
                 <button onclick="GameController.startLevel(${status.activeDay}, true)"
-                  class="px-5 py-3 rounded-2xl bg-white text-orange-700 font-black text-sm shadow-md hover:scale-105 active:scale-95 transition">
-                  ▶ العب تحدي اليوم ${status.activeDay}
+                  style="color: #c2410c;"
+                  class="px-5 py-3 rounded-2xl bg-white font-black text-sm shadow-lg hover:scale-105 active:scale-95 transition">
+                  ▶ العب تحدي ${status.activeDay}
                 </button>
               </div>
 
-              <div class="pt-2.5 border-t border-white/20 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
-                <span>🔓 المفتوح حتى الآن: ${status.unlockedDayCount} من 50 تحدي</span>
-                <span class="px-3 py-1 rounded-xl bg-black/25 font-mono" id="daily-countdown-badge">
-                  ⏳ التحدي القادم بعد: ${status.countdownText}
+              <div class="relative z-10 pt-2.5 border-t border-white/25 flex flex-wrap items-center justify-between gap-2 text-xs font-black">
+                <span>🔓 المفتوح: ${status.unlockedDayCount} من 50 تحدي</span>
+                <span class="px-3 py-1 rounded-xl bg-black/25 border border-white/20 font-mono" id="daily-countdown-badge">
+                  ⏳ القادم بعد: ${status.countdownText}
                 </span>
               </div>
             </div>
 
-            <!-- شبكة الـ 50 يوماً -->
-            <div class="grid grid-cols-4 sm:grid-cols-5 gap-2.5 pt-1">
+            <!-- شبكة الـ 50 يوماً ببطاقات ملونة متباينة -->
+            <div class="relative z-10 grid grid-cols-4 sm:grid-cols-5 gap-2.5 pt-1">
               ${dailyLevels.map(dl => {
                 const dayNum = dl.id;
                 const isUnlocked = dayNum <= status.unlockedDayCount;
                 const comp = status.completedMap[dayNum];
                 const hasSession = Boolean(GameState.progress.activeSessions[`daily_${dayNum}`]);
 
+                const tileStyle = comp
+                  ? 'background: linear-gradient(145deg, #10b981 0%, #059669 55%, #064e3b 100%); border-color: #6ee7b7; box-shadow: 0 8px 18px -5px rgba(5, 150, 105, 0.5); color: #ffffff;'
+                  : isUnlocked
+                  ? 'background: linear-gradient(145deg, #f59e0b 0%, #ea580c 55%, #9a3412 100%); border-color: #fde68a; box-shadow: 0 8px 18px -5px rgba(234, 88, 12, 0.5); color: #ffffff;'
+                  : '';
+
                 return `
                   <button
                     onclick="${isUnlocked ? `GameController.startLevel(${dayNum}, true)` : `GameController.showLockedDailyAlert(${dayNum})`}"
-                    class="relative p-2.5 rounded-2xl border-2 transition flex flex-col items-center justify-center min-h-[88px] ${
-                      comp
-                        ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-400 shadow-sm hover:scale-105'
-                        : isUnlocked
-                        ? 'bg-white dark:bg-slate-800 border-amber-400 shadow-md hover:scale-105'
-                        : 'bg-slate-100/80 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 opacity-65'
+                    style="${tileStyle}"
+                    class="vibrant-sub-tile relative p-2.5 rounded-2xl border-2 flex flex-col items-center justify-center min-h-[88px] ${
+                      comp || isUnlocked
+                        ? 'text-white'
+                        : 'bg-white/75 dark:bg-slate-800/55 border-slate-200/80 dark:border-slate-700 opacity-65'
                     }">
-                    ${hasSession && !comp ? `<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>` : ''}
-                    <span class="text-[10px] font-extrabold text-slate-400">يوم</span>
-                    <span class="text-lg font-black leading-tight ${comp ? 'text-emerald-700 dark:text-emerald-300' : isUnlocked ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'}">
+                    ${hasSession && !comp ? `<span class="absolute top-1.5 right-1.5 z-10 w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>` : ''}
+                    <span class="relative z-10 text-[10px] font-black ${comp || isUnlocked ? 'text-white/85' : 'text-slate-400'}">يوم</span>
+                    <span class="relative z-10 text-lg font-black leading-tight tabular-nums ${comp || isUnlocked ? 'text-white drop-shadow-xs' : 'text-slate-400'}">
                       ${dayNum}
                     </span>
-                    <div class="mt-1 text-[11px]">
+                    <div class="relative z-10 mt-1 text-[10px]">
                       ${
                         comp
-                          ? '⭐'.repeat(comp.stars)
+                          ? `<span class="px-1.5 py-0.2 rounded-lg bg-black/20 font-black">${'⭐'.repeat(comp.stars)}</span>`
                           : isUnlocked
-                          ? '<span class="font-extrabold text-rose-600 dark:text-rose-400">تحدَّ الآن</span>'
-                          : '🔒 24h'
+                          ? '<span style="color: #c2410c;" class="px-2 py-0.5 rounded-lg bg-white/95 font-black shadow-xs">تحدَّ الآن</span>'
+                          : '<span class="text-slate-400 font-bold">🔒 24h</span>'
                       }
                     </div>
                   </button>
@@ -3268,38 +3376,48 @@ div[style*="z-index: 2147483647"],
         const totalCatStars = GameState.getCategoryStarsCount();
 
         return `
-          <div class="flex-1 flex flex-col p-4 sm:p-6 space-y-5">
-            <!-- شريط العنوان -->
-            <div class="flex items-center justify-between bg-white/90 dark:bg-slate-800/90 backdrop-blur-md p-3.5 rounded-3xl shadow-sm border border-purple-100 dark:border-slate-700">
-              <button onclick="GameController.goHome()" class="px-3.5 py-2 rounded-2xl bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 dark:hover:bg-slate-600 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition">
+          <div class="relative flex-1 flex flex-col p-4 sm:p-6 space-y-5 overflow-hidden">
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-pink-400/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-purple-400/20 blur-3xl"></div>
+
+            <!-- شريط العنوان المتوهج -->
+            <div class="vibrant-header-bar relative z-10 flex items-center justify-between p-3 rounded-3xl">
+              <button onclick="GameController.goHome()"
+                style="background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); border-color: #bae6fd;"
+                class="top-pill-vibrant relative z-10 px-3.5 py-2 rounded-2xl border font-black text-xs sm:text-sm text-white flex items-center gap-1.5 shadow-md">
                 <span>→</span>
                 <span>الرئيسية</span>
               </button>
-              <div class="text-center">
-                <h2 class="text-base sm:text-lg font-black bg-gradient-to-l from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">أقسام منوعة</h2>
-                <p class="text-[11px] font-bold text-slate-400">اختر فئة للدخول إلى صفحة مراحلها</p>
+              <div class="relative z-10 text-center">
+                <h2 class="text-base sm:text-lg font-black text-white drop-shadow-xs">🎯 أقسام منوعة</h2>
+                <p class="text-[10px] font-extrabold text-indigo-100">اختر فئة للدخول إلى مراحلها</p>
               </div>
-              <div class="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/60 px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-black text-amber-600 dark:text-amber-300">
+              <div
+                style="background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%); border-color: #fef08a;"
+                class="top-pill-vibrant relative z-10 flex items-center gap-1 border px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-black text-white shadow-md tabular-nums">
                 <span>⭐</span>
                 <span>${totalCatStars}/750</span>
               </div>
             </div>
 
-            <!-- بطاقة تعريفية علوية أنيقة -->
-            <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-l from-indigo-600 via-purple-600 to-pink-600 text-white shadow-lg flex items-center justify-between gap-3">
-              <div>
-                <div class="text-xs font-bold opacity-90">🎯 موسوعة الألغاز المتخصصة</div>
-                <div class="text-lg sm:text-xl font-black mt-0.5">5 فئات • 250 مرحلة مشوّقة</div>
-                <div class="text-[11px] opacity-85 mt-0.5">اضغط على أي فئة لفتح صفحة مراحلها الخاصة</div>
+            <!-- بطاقة تعريفية علوية متوهجة -->
+            <div
+              style="background: linear-gradient(135deg, #ec4899 0%, #9333ea 52%, #4338ca 100%); border-color: #f5d0fe; box-shadow: 0 12px 28px -6px rgba(147, 51, 234, 0.52);"
+              class="top-vibrant-shell relative z-10 p-4 sm:p-5 rounded-3xl border-2 text-white flex items-center justify-between gap-3">
+              <span style="background: rgba(253, 244, 255, 0.24);" class="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full blur-md"></span>
+              <div class="relative z-10">
+                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 border border-white/30 text-[11px] font-black">🎯 موسوعة الألغاز المتخصصة</div>
+                <div class="text-lg sm:text-xl font-black mt-1 drop-shadow-xs">5 فئات • 250 مرحلة مشوّقة</div>
+                <div class="text-[11px] text-purple-100 font-bold mt-0.5">اضغط على أي فئة لفتح صفحة مراحلها الخاصة</div>
               </div>
-              <div class="px-3.5 py-2 rounded-2xl bg-white/20 backdrop-blur-md text-center flex-shrink-0 border border-white/25">
-                <div class="text-[10px] font-bold opacity-90">المكتمل</div>
-                <div class="text-base font-black">${totalCatDone}/250</div>
+              <div class="relative z-10 px-3.5 py-2 rounded-2xl bg-white/20 backdrop-blur-md text-center flex-shrink-0 border border-white/35 shadow-inner">
+                <div class="text-[10px] font-extrabold text-amber-200">المكتمل</div>
+                <div class="text-base font-black tabular-nums">${totalCatDone}/250</div>
               </div>
             </div>
 
             <!-- شبكة الأقسام الملونة المتباينة مع حركة ولمعان -->
-            <div class="cat-card-grid">
+            <div class="relative z-10 cat-card-grid">
               ${categories.map(cat => {
                 const done = GameState.getCategoryCompletedCount(cat.id);
                 const stars = GameState.getCategoryStarsCount(cat.id);
@@ -3346,11 +3464,9 @@ div[style*="z-index: 2147483647"],
                   <button onclick="GameController.openCategoryPage('${cat.id}')"
                     style="background: ${pal.bg}; border-color: ${pal.border}; box-shadow: ${pal.glow};"
                     class="cat-vibrant-card group p-3 sm:p-4 rounded-3xl border-2 text-white flex flex-col items-center justify-between text-center">
-                    <!-- دوائر إضاءة خلفية ناعمة -->
                     <span style="background: ${pal.orb};" class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full blur-md"></span>
                     <span style="background: ${pal.orb};" class="pointer-events-none absolute -bottom-7 -left-7 w-20 h-20 rounded-full blur-md"></span>
 
-                    <!-- حاوية الأيقونة الزجاجية -->
                     <div class="cat-vibrant-icon relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-3xl sm:text-4xl shadow-inner mb-2 group-hover:scale-110 transition-transform">
                       <span class="drop-shadow-md">${cat.icon}</span>
                     </div>
@@ -3364,7 +3480,6 @@ div[style*="z-index: 2147483647"],
                       </div>
                     </div>
 
-                    <!-- شريط تقدم عالي التباين داخل بطاقة الفئة -->
                     <div class="relative z-10 w-full mt-2.5 space-y-1">
                       <div class="flex items-center justify-between text-[10px] font-black">
                         <span class="text-amber-200 drop-shadow-xs">⭐ ${stars}</span>
@@ -3397,100 +3512,120 @@ div[style*="z-index: 2147483647"],
         const catDoneCount = Object.keys(completedMap).length;
         const catPct = Math.round((catDoneCount / 50) * 100);
 
+        const palettes = {
+          cars: { bg: 'linear-gradient(145deg, #ff2a5f 0%, #e11d48 52%, #881337 100%)', border: '#fda4af', glow: '0 10px 24px -6px rgba(225, 29, 72, 0.55)', btnText: '#be123c' },
+          sports: { bg: 'linear-gradient(145deg, #10b981 0%, #059669 52%, #064e3b 100%)', border: '#6ee7b7', glow: '0 10px 24px -6px rgba(5, 150, 105, 0.55)', btnText: '#047857' },
+          arts: { bg: 'linear-gradient(145deg, #a855f7 0%, #7c3aed 52%, #4c1d95 100%)', border: '#d8b4fe', glow: '0 10px 24px -6px rgba(124, 58, 237, 0.55)', btnText: '#6d28d9' },
+          music: { bg: 'linear-gradient(145deg, #f59e0b 0%, #ea580c 52%, #9a3412 100%)', border: '#fde68a', glow: '0 10px 24px -6px rgba(234, 88, 12, 0.55)', btnText: '#c2410c' },
+          gaming: { bg: 'linear-gradient(145deg, #06b6d4 0%, #2563eb 52%, #1e3a8a 100%)', border: '#7dd3fc', glow: '0 10px 24px -6px rgba(37, 99, 235, 0.55)', btnText: '#1d4ed8' }
+        };
+        const pal = palettes[activeCat.id] || palettes.gaming;
+
         return `
-          <div class="flex-1 flex flex-col p-4 sm:p-6 space-y-4">
-            <!-- شريط التنقل العلوي للعودة إلى صفحة الأقسام -->
-            <div class="flex items-center justify-between bg-white/90 dark:bg-slate-800/90 backdrop-blur-md p-3.5 rounded-3xl shadow-sm border ${activeCat.border}">
-              <button onclick="GameController.goToCategories()" class="px-3.5 py-2 rounded-2xl bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 dark:hover:bg-slate-600 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition">
+          <div class="relative flex-1 flex flex-col p-4 sm:p-6 space-y-4 overflow-hidden">
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-purple-400/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-pink-400/20 blur-3xl"></div>
+
+            <!-- شريط التنقل العلوي المتوهج -->
+            <div class="vibrant-header-bar relative z-10 flex items-center justify-between p-3 rounded-3xl">
+              <button onclick="GameController.goToCategories()"
+                style="background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); border-color: #bae6fd;"
+                class="top-pill-vibrant relative z-10 px-3.5 py-2 rounded-2xl border font-black text-xs sm:text-sm text-white flex items-center gap-1.5 shadow-md">
                 <span>→</span>
                 <span>الأقسام</span>
               </button>
-              <div class="flex items-center gap-2">
-                <span class="text-2xl">${activeCat.icon}</span>
-                <h2 class="text-base sm:text-lg font-black text-slate-800 dark:text-white">فئة ${activeCat.name}</h2>
+              <div class="relative z-10 flex items-center gap-2">
+                <span class="text-2xl drop-shadow">${activeCat.icon}</span>
+                <h2 class="text-base sm:text-lg font-black text-white drop-shadow-xs">فئة ${activeCat.name}</h2>
               </div>
-              <div class="flex items-center gap-1 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/60 px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-black text-amber-600 dark:text-amber-300">
+              <div
+                style="background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%); border-color: #fef08a;"
+                class="top-pill-vibrant relative z-10 flex items-center gap-1 border px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-black text-white shadow-md tabular-nums">
                 <span>⭐</span>
                 <span>${catStars}/150</span>
               </div>
             </div>
 
             <!-- بطاقة الهوية البصرية الخاصة بالفئة -->
-            <div class="relative overflow-hidden bg-gradient-to-br ${activeCat.grad} text-white p-4 sm:p-5 rounded-3xl shadow-xl space-y-3">
-              <div class="flex items-center justify-between gap-3">
+            <div
+              style="background: ${pal.bg}; border-color: ${pal.border}; box-shadow: ${pal.glow};"
+              class="top-vibrant-shell relative z-10 text-white p-4 sm:p-5 rounded-3xl border-2 space-y-3">
+              <div class="relative z-10 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl shadow-inner border border-white/25 flex-shrink-0">
+                  <div class="home-vibrant-icon w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl shadow-inner border border-white/40 flex-shrink-0">
                     ${activeCat.icon}
                   </div>
                   <div>
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/20 text-[10px] font-black mb-1">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] font-black mb-1">
                       <span>50 مرحلة متدرجة الصعوبة</span>
                     </div>
-                    <h3 class="text-xl font-black leading-tight">مراحل ${activeCat.name}</h3>
-                    <p class="text-xs text-white/90 mt-0.5">${activeCat.desc}</p>
+                    <h3 class="text-xl font-black leading-tight drop-shadow-xs">مراحل ${activeCat.name}</h3>
+                    <p class="text-xs text-white/90 font-bold mt-0.5">${activeCat.desc}</p>
                   </div>
                 </div>
               </div>
 
               <!-- شريط تقدم الفئة + زر المتابعة السريعة -->
-              <div class="pt-2 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="relative z-10 pt-2.5 border-t border-white/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div class="flex-1 space-y-1">
-                  <div class="flex justify-between text-xs font-extrabold">
+                  <div class="flex justify-between text-xs font-black">
                     <span>التقدم في ${activeCat.name}: ${catDoneCount} / 50</span>
-                    <span>${catPct}%</span>
+                    <span class="tabular-nums">${catPct}%</span>
                   </div>
-                  <div class="w-full h-2 bg-black/20 rounded-full overflow-hidden">
+                  <div class="w-full h-2 bg-black/25 rounded-full overflow-hidden p-[1px]">
                     <div class="h-full bg-white rounded-full transition-all duration-500" style="width: ${Math.max(4, catPct)}%"></div>
                   </div>
                 </div>
                 <button onclick="GameController.startLevel(${unlockedNum}, false, '${activeCat.id}')"
-                  class="px-4 py-2.5 rounded-2xl bg-white text-slate-900 font-black text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition flex-shrink-0">
+                  style="color: ${pal.btnText};"
+                  class="px-4 py-2.5 rounded-2xl bg-white font-black text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition flex-shrink-0">
                   ▶ متابعة لغز ${unlockedNum}
                 </button>
               </div>
             </div>
 
-            <!-- شبكة المراحل الـ 50 متراصة بجانب بعضها بستايل أنيق -->
-            <div class="cat-levels-grid pt-1">
+            <!-- شبكة المراحل الـ 50 ببطاقات ملونة متباينة -->
+            <div class="relative z-10 cat-levels-grid pt-1">
               ${levelsInCat.map(lvl => {
                 const comp = completedMap[lvl.id];
                 const isUnlocked = lvl.id <= unlockedNum || Boolean(comp);
                 const hasActiveSession = Boolean(GameState.progress.activeSessions[`cat_${activeCat.id}_${lvl.id}`]);
 
+                const tileStyle = comp
+                  ? 'background: linear-gradient(145deg, #10b981 0%, #059669 55%, #064e3b 100%); border-color: #6ee7b7; box-shadow: 0 8px 18px -5px rgba(5, 150, 105, 0.5);'
+                  : isUnlocked
+                  ? `background: ${pal.bg}; border-color: ${pal.border}; box-shadow: ${pal.glow};`
+                  : '';
+
                 return `
                   <button
                     ${isUnlocked ? `onclick="GameController.startLevel(${lvl.id}, false, '${activeCat.id}')"` : 'disabled'}
-                    class="relative p-2.5 sm:p-3 rounded-2xl border-2 transition-all flex flex-col items-center justify-center min-h-[86px] ${
-                      comp
-                        ? 'bg-emerald-50/95 dark:bg-emerald-950/50 border-emerald-400 shadow-sm hover:scale-105'
-                        : isUnlocked
-                        ? `bg-white dark:bg-slate-800 ${activeCat.border} shadow-md hover:scale-105`
-                        : 'bg-slate-100/80 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 opacity-60 cursor-not-allowed'
+                    style="${tileStyle}"
+                    class="vibrant-sub-tile relative p-2.5 sm:p-3 rounded-2xl border-2 flex flex-col items-center justify-center min-h-[86px] ${
+                      comp || isUnlocked
+                        ? 'text-white'
+                        : 'bg-white/75 dark:bg-slate-800/55 border-slate-200/80 dark:border-slate-700 opacity-60 cursor-not-allowed'
                     }">
-                    ${hasActiveSession && !comp ? `<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping"></span>` : ''}
-                    <span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-md mb-0.5 ${
-                      comp
-                        ? 'bg-emerald-100 dark:bg-emerald-900/70 text-emerald-700 dark:text-emerald-300'
-                        : isUnlocked
-                        ? 'bg-purple-100/80 dark:bg-slate-700 text-purple-700 dark:text-purple-300'
+                    ${hasActiveSession && !comp ? `<span class="absolute top-1.5 right-1.5 z-10 w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>` : ''}
+                    <span class="relative z-10 text-[9px] font-black px-1.5 py-0.2 rounded-md mb-0.5 ${
+                      comp || isUnlocked
+                        ? 'bg-white/20 text-white border border-white/25'
                         : 'text-slate-400'
                     }">${lvl.tier}</span>
-                    <span class="text-lg sm:text-xl font-black leading-tight ${
-                      comp
-                        ? 'text-emerald-700 dark:text-emerald-300'
-                        : isUnlocked
-                        ? 'text-slate-800 dark:text-white'
+                    <span class="relative z-10 text-lg sm:text-xl font-black leading-tight tabular-nums ${
+                      comp || isUnlocked
+                        ? 'text-white drop-shadow-xs'
                         : 'text-slate-400'
                     }">
                       ${lvl.id}
                     </span>
-                    <div class="mt-1 text-[11px]">
+                    <div class="relative z-10 mt-1 text-[10px]">
                       ${
                         comp
-                          ? '⭐'.repeat(comp.stars) + '☆'.repeat(3 - comp.stars)
+                          ? `<span class="px-1.5 py-0.2 rounded-lg bg-black/20 font-black">${'⭐'.repeat(comp.stars)}</span>`
                           : isUnlocked
-                          ? '<span class="text-[10px] font-black text-pink-600 dark:text-pink-400">العب</span>'
-                          : '🔒'
+                          ? `<span style="color: ${pal.btnText};" class="px-2 py-0.5 rounded-lg bg-white/95 font-black shadow-xs">العب</span>`
+                          : '<span class="text-slate-400">🔒</span>'
                       }
                     </div>
                   </button>
@@ -3504,11 +3639,31 @@ div[style*="z-index: 2147483647"],
       // ---------------- شاشة اختيار المراحل (LEVELS MAP) ----------------
       renderLevelsScreen() {
         const tiers = [
-          { name: 'المبتدئ', range: [1, 20], desc: 'كلمات قصيرة وتعريفات واضحة وعبارات بسيطة', color: 'from-emerald-500 to-teal-600' },
-          { name: 'المتوسط', range: [21, 40], desc: 'كلمات أطول وترابط أكبر وأمثال عربية أصيلة', color: 'from-blue-500 to-indigo-600' },
-          { name: 'المتقدم', range: [41, 60], desc: 'مفردات متنوعة وألغاز تحتاج إلى تحليل واستنتاج', color: 'from-purple-500 to-fuchsia-600' },
-          { name: 'المحترف', range: [61, 80], desc: 'علاقات متشابكة بين الحروف واقتباسات أدبية رفيعة', color: 'from-pink-500 to-rose-600' },
-          { name: 'العبقري', range: [81, 100], desc: 'تحديات عالية الصعوبة لاختبار الذكاء اللغوي والاستنتاج', color: 'from-amber-500 to-orange-600' }
+          {
+            name: 'المبتدئ', range: [1, 20], desc: 'كلمات قصيرة وتعريفات واضحة وعبارات بسيطة',
+            bg: 'linear-gradient(145deg, #10b981 0%, #059669 55%, #064e3b 100%)',
+            border: '#6ee7b7', glow: '0 10px 22px -6px rgba(5, 150, 105, 0.5)', btnText: '#047857'
+          },
+          {
+            name: 'المتوسط', range: [21, 40], desc: 'كلمات أطول وترابط أكبر وأمثال عربية أصيلة',
+            bg: 'linear-gradient(145deg, #06b6d4 0%, #2563eb 55%, #1e3a8a 100%)',
+            border: '#7dd3fc', glow: '0 10px 22px -6px rgba(37, 99, 235, 0.5)', btnText: '#1d4ed8'
+          },
+          {
+            name: 'المتقدم', range: [41, 60], desc: 'مفردات متنوعة وألغاز تحتاج إلى تحليل واستنتاج',
+            bg: 'linear-gradient(145deg, #a855f7 0%, #7c3aed 55%, #4c1d95 100%)',
+            border: '#d8b4fe', glow: '0 10px 22px -6px rgba(124, 58, 237, 0.5)', btnText: '#6d28d9'
+          },
+          {
+            name: 'المحترف', range: [61, 80], desc: 'علاقات متشابكة بين الحروف واقتباسات أدبية رفيعة',
+            bg: 'linear-gradient(145deg, #ff2a5f 0%, #e11d48 55%, #881337 100%)',
+            border: '#fda4af', glow: '0 10px 22px -6px rgba(225, 29, 72, 0.5)', btnText: '#be123c'
+          },
+          {
+            name: 'العبقري', range: [81, 100], desc: 'تحديات عالية الصعوبة لاختبار الذكاء اللغوي والاستنتاج',
+            bg: 'linear-gradient(145deg, #f59e0b 0%, #ea580c 55%, #9a3412 100%)',
+            border: '#fde68a', glow: '0 10px 22px -6px rgba(234, 88, 12, 0.5)', btnText: '#c2410c'
+          }
         ];
 
         const activeTier = tiers.find(t => t.name === GameState.selectedTierTab) || tiers[0];
@@ -3517,30 +3672,38 @@ div[style*="z-index: 2147483647"],
         );
 
         return `
-          <div class="flex-1 flex flex-col p-4 sm:p-6 space-y-4">
-            <!-- شريط العنوان -->
-            <div class="flex items-center justify-between bg-white dark:bg-slate-800 p-3.5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
-              <button onclick="GameController.goHome()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 font-bold text-sm flex items-center gap-1.5">
+          <div class="relative flex-1 flex flex-col p-4 sm:p-6 space-y-4 overflow-hidden">
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-400/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-purple-400/20 blur-3xl"></div>
+
+            <!-- شريط العنوان المتوهج -->
+            <div class="vibrant-header-bar relative z-10 flex items-center justify-between p-3 rounded-3xl">
+              <button onclick="GameController.goHome()"
+                style="background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); border-color: #bae6fd;"
+                class="top-pill-vibrant relative z-10 px-3.5 py-2 rounded-2xl border font-black text-xs sm:text-sm text-white flex items-center gap-1.5 shadow-md">
                 <span>→</span>
                 <span>الرئيسية</span>
               </button>
-              <h2 class="text-lg font-black">خريطة المراحل (100 مرحلة)</h2>
-              <div class="flex items-center gap-1 bg-amber-50 dark:bg-amber-950/60 px-3 py-1.5 rounded-xl text-sm font-extrabold text-amber-600">
+              <h2 class="relative z-10 text-base sm:text-lg font-black text-white drop-shadow-xs">🗺️ خريطة المراحل</h2>
+              <div
+                style="background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%); border-color: #fef08a;"
+                class="top-pill-vibrant relative z-10 flex items-center gap-1 border px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-black text-white shadow-md tabular-nums">
                 <span>⭐</span>
                 <span>${GameState.getTotalStars()}/300</span>
               </div>
             </div>
 
-            <!-- تبويبات مجموعات الصعوبة الـ 5 -->
-            <div class="flex gap-2 overflow-x-auto pb-1">
+            <!-- تبويبات مجموعات الصعوبة الـ 5 بألوان متباينة -->
+            <div class="relative z-10 flex gap-2 overflow-x-auto pb-1">
               ${tiers.map(t => {
                 const isSelected = t.name === activeTier.name;
                 return `
                   <button onclick="GameController.selectTierTab('${t.name}')"
-                    class="px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm whitespace-nowrap transition flex-shrink-0 ${
+                    style="${isSelected ? `background: ${t.bg}; border-color: ${t.border}; box-shadow: ${t.glow};` : ''}"
+                    class="px-4 py-2.5 rounded-2xl border-2 font-black text-xs sm:text-sm whitespace-nowrap transition flex-shrink-0 ${
                       isSelected
-                        ? `bg-gradient-to-l ${t.color} text-white shadow-md`
-                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                        ? 'text-white scale-[1.02]'
+                        : 'bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border-purple-200/80 dark:border-slate-700'
                     }">
                     ${t.name} (${t.range[0]}–${t.range[1]})
                   </button>
@@ -3548,45 +3711,52 @@ div[style*="z-index: 2147483647"],
               }).join('')}
             </div>
 
-            <!-- وصف المجموعة الحالية -->
-            <div class="bg-gradient-to-l ${activeTier.color} text-white p-4 rounded-2xl shadow flex items-center justify-between">
-              <div>
-                <div class="text-base sm:text-lg font-black">مجموعة ${activeTier.name}</div>
-                <div class="text-xs sm:text-sm opacity-90">${activeTier.desc}</div>
+            <!-- بطاقة وصف المجموعة الحالية المتوهجة -->
+            <div
+              style="background: ${activeTier.bg}; border-color: ${activeTier.border}; box-shadow: ${activeTier.glow};"
+              class="top-vibrant-shell relative z-10 text-white p-4 rounded-3xl border-2 flex items-center justify-between gap-3">
+              <div class="relative z-10">
+                <div class="text-base sm:text-lg font-black drop-shadow-xs">مجموعة ${activeTier.name}</div>
+                <div class="text-xs sm:text-sm text-white/90 font-bold">${activeTier.desc}</div>
               </div>
-              <div class="text-xs bg-white/20 px-3 py-1.5 rounded-xl font-bold">
+              <div style="color: ${activeTier.btnText};" class="relative z-10 text-xs bg-white/95 px-3 py-1.5 rounded-2xl font-black shadow-md flex-shrink-0 tabular-nums">
                 ${levelsInTier.filter(l => GameState.progress.completedLevels[l.id]).length} / 20 مكتملة
               </div>
             </div>
 
-            <!-- شبكة المراحل -->
-            <div class="grid grid-cols-4 sm:grid-cols-5 gap-3 pt-1">
+            <!-- شبكة المراحل ببطاقات ملونة متباينة -->
+            <div class="relative z-10 grid grid-cols-4 sm:grid-cols-5 gap-3 pt-1">
               ${levelsInTier.map(lvl => {
                 const comp = GameState.progress.completedLevels[lvl.id];
                 const isUnlocked = lvl.id <= GameState.progress.unlockedLevel || Boolean(comp);
                 const hasActiveSession = Boolean(GameState.progress.activeSessions[String(lvl.id)]);
 
+                const tileStyle = comp
+                  ? 'background: linear-gradient(145deg, #10b981 0%, #059669 55%, #064e3b 100%); border-color: #6ee7b7; box-shadow: 0 8px 18px -5px rgba(5, 150, 105, 0.5);'
+                  : isUnlocked
+                  ? `background: ${activeTier.bg}; border-color: ${activeTier.border}; box-shadow: ${activeTier.glow};`
+                  : '';
+
                 return `
                   <button
                     ${isUnlocked ? `onclick="GameController.startLevel(${lvl.id}, false)"` : 'disabled'}
-                    class="relative p-3 rounded-2xl border-2 transition flex flex-col items-center justify-center min-h-[92px] ${
-                      comp
-                        ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-400 shadow-sm hover:scale-105'
-                        : isUnlocked
-                        ? 'bg-white dark:bg-slate-800 border-purple-400 shadow-md hover:scale-105'
-                        : 'bg-slate-100/80 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 opacity-65 cursor-not-allowed'
+                    style="${tileStyle}"
+                    class="vibrant-sub-tile relative p-3 rounded-2xl border-2 flex flex-col items-center justify-center min-h-[92px] ${
+                      comp || isUnlocked
+                        ? 'text-white'
+                        : 'bg-white/75 dark:bg-slate-800/55 border-slate-200/80 dark:border-slate-700 opacity-65 cursor-not-allowed'
                     }">
-                    ${hasActiveSession && !comp ? `<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping"></span>` : ''}
-                    <span class="text-xl font-black ${comp ? 'text-emerald-700 dark:text-emerald-300' : isUnlocked ? 'text-purple-700 dark:text-purple-300' : 'text-slate-400'}">
+                    ${hasActiveSession && !comp ? `<span class="absolute top-1.5 right-1.5 z-10 w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>` : ''}
+                    <span class="relative z-10 text-xl font-black tabular-nums ${comp || isUnlocked ? 'text-white drop-shadow-xs' : 'text-slate-400'}">
                       ${lvl.id}
                     </span>
-                    <div class="mt-1.5 text-xs">
+                    <div class="relative z-10 mt-1.5 text-[11px]">
                       ${
                         comp
-                          ? '⭐'.repeat(comp.stars) + '☆'.repeat(3 - comp.stars)
+                          ? `<span class="px-1.5 py-0.2 rounded-lg bg-black/20 font-black">${'⭐'.repeat(comp.stars)}</span>`
                           : isUnlocked
-                          ? '<span class="text-[11px] font-bold text-pink-600 dark:text-pink-400">العب الآن</span>'
-                          : '🔒'
+                          ? `<span style="color: ${activeTier.btnText};" class="px-2 py-0.5 rounded-lg bg-white/95 font-black shadow-xs">العب</span>`
+                          : '<span class="text-slate-400">🔒</span>'
                       }
                     </div>
                   </button>
@@ -3608,35 +3778,65 @@ div[style*="z-index: 2147483647"],
           .filter(x => x.level)
           .sort((a, b) => b.level.id - a.level.id);
 
+        const achPalettes = [
+          { bg: 'linear-gradient(145deg, #f59e0b 0%, #ea580c 55%, #9a3412 100%)', border: '#fde68a', glow: '0 8px 20px -5px rgba(234, 88, 12, 0.48)' },
+          { bg: 'linear-gradient(145deg, #10b981 0%, #059669 55%, #064e3b 100%)', border: '#6ee7b7', glow: '0 8px 20px -5px rgba(5, 150, 105, 0.48)' },
+          { bg: 'linear-gradient(145deg, #a855f7 0%, #7c3aed 55%, #4c1d95 100%)', border: '#d8b4fe', glow: '0 8px 20px -5px rgba(124, 58, 237, 0.48)' },
+          { bg: 'linear-gradient(145deg, #06b6d4 0%, #2563eb 55%, #1e3a8a 100%)', border: '#7dd3fc', glow: '0 8px 20px -5px rgba(37, 99, 235, 0.48)' },
+          { bg: 'linear-gradient(145deg, #ff2a5f 0%, #e11d48 55%, #881337 100%)', border: '#fda4af', glow: '0 8px 20px -5px rgba(225, 29, 72, 0.48)' }
+        ];
+
         return `
-          <div class="flex-1 flex flex-col p-4 sm:p-6 space-y-5">
-            <div class="flex items-center justify-between bg-white dark:bg-slate-800 p-3.5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
-              <button onclick="GameController.goHome()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 font-bold text-sm">
-                → الرئيسية
+          <div class="relative flex-1 flex flex-col p-4 sm:p-6 space-y-5 overflow-hidden">
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-amber-400/20 blur-3xl"></div>
+
+            <!-- شريط العنوان المتوهج -->
+            <div class="vibrant-header-bar relative z-10 flex items-center justify-between p-3 rounded-3xl">
+              <button onclick="GameController.goHome()"
+                style="background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); border-color: #bae6fd;"
+                class="top-pill-vibrant relative z-10 px-3.5 py-2 rounded-2xl border font-black text-xs sm:text-sm text-white flex items-center gap-1.5 shadow-md">
+                <span>→</span>
+                <span>الرئيسية</span>
               </button>
-              <h2 class="text-lg font-black">الإنجازات وسجل الحكم المكتشفة</h2>
-              <span class="text-xs font-bold text-purple-600">${unlockedSet.size}/${ACHIEVEMENTS_LIST.length} أوسمة</span>
+              <h2 class="relative z-10 text-base sm:text-lg font-black text-white drop-shadow-xs">🏆 الإنجازات والأوسمة</h2>
+              <span
+                style="background: linear-gradient(145deg, #10b981 0%, #059669 100%); border-color: #6ee7b7;"
+                class="top-pill-vibrant relative z-10 px-3 py-1.5 rounded-2xl border text-xs font-black text-white shadow-md tabular-nums">
+                ${unlockedSet.size}/${ACHIEVEMENTS_LIST.length} أوسمة
+              </span>
             </div>
 
-            <!-- قائمة الإنجازات -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${ACHIEVEMENTS_LIST.map(ach => {
+            <!-- قائمة الإنجازات ببطاقات ملونة متباينة -->
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${ACHIEVEMENTS_LIST.map((ach, idx) => {
                 const isDone = unlockedSet.has(ach.id);
+                const pal = achPalettes[idx % achPalettes.length];
                 return `
-                  <div class="p-3.5 rounded-2xl border flex items-center gap-3.5 ${
-                    isDone
-                      ? 'bg-white dark:bg-slate-800 border-amber-300 shadow-sm'
-                      : 'bg-slate-100/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 opacity-65'
-                  }">
-                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl ${isDone ? 'bg-amber-100 dark:bg-amber-900/50' : 'bg-slate-200 dark:bg-slate-700'}">
+                  <div
+                    style="${isDone ? `background: ${pal.bg}; border-color: ${pal.border}; box-shadow: ${pal.glow};` : ''}"
+                    class="vibrant-sub-tile p-3.5 rounded-3xl border-2 flex items-center gap-3.5 ${
+                      isDone
+                        ? 'text-white'
+                        : 'bg-white/80 dark:bg-slate-800/55 border-slate-200/80 dark:border-slate-700 opacity-70'
+                    }">
+                    <div class="relative z-10 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0 ${
+                      isDone
+                        ? 'bg-white/20 backdrop-blur-md border border-white/40 shadow-inner'
+                        : 'bg-slate-200 dark:bg-slate-700'
+                    }">
                       ${ach.icon}
                     </div>
-                    <div class="flex-1">
-                      <div class="font-extrabold text-sm flex items-center justify-between">
-                        <span>${ach.title}</span>
-                        <span class="text-xs text-purple-600 font-bold">+${ach.rewardHints} 💡</span>
+                    <div class="relative z-10 flex-1 min-w-0">
+                      <div class="font-black text-sm flex items-center justify-between gap-1">
+                        <span class="${isDone ? 'text-white drop-shadow-xs' : ''}">${ach.title}</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-xl font-black flex-shrink-0 ${
+                          isDone
+                            ? 'bg-white/95 text-purple-700 shadow-xs'
+                            : 'bg-purple-100 dark:bg-slate-700 text-purple-600 dark:text-purple-300'
+                        }">+${ach.rewardHints} 💡</span>
                       </div>
-                      <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${ach.desc}</div>
+                      <div class="text-xs font-bold mt-0.5 ${isDone ? 'text-white/90' : 'text-slate-500 dark:text-slate-400'}">${ach.desc}</div>
                     </div>
                   </div>
                 `;
@@ -3644,23 +3844,26 @@ div[style*="z-index: 2147483647"],
             </div>
 
             <!-- سجل المراحل والعبارات السرية المكتشفة -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 space-y-3">
-              <h3 class="font-black text-base">📜 سجل العبارات السرية المكتشفة (${completedEntries.length})</h3>
+            <div class="relative z-10 home-card-glass rounded-3xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-black text-base text-purple-900 dark:text-white">📜 سجل العبارات السرية المكتشفة</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-600 text-white text-xs font-black tabular-nums">${completedEntries.length}</span>
+              </div>
               ${
                 completedEntries.length === 0
-                  ? `<p class="text-sm text-slate-400 py-4 text-center">لم تكمل أي مرحلة بعد. ابدأ المرحلة الأولى لاكتشاف أول حكمة سرية!</p>`
+                  ? `<p class="text-sm text-slate-400 py-4 text-center font-bold">لم تكمل أي مرحلة بعد. ابدأ المرحلة الأولى لاكتشاف أول حكمة سرية!</p>`
                   : `<div class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                       ${completedEntries.map(item => `
-                        <div class="p-3 rounded-xl bg-purple-50/60 dark:bg-slate-700/50 border border-purple-100 dark:border-slate-600 flex items-center justify-between gap-2">
+                        <div class="p-3.5 rounded-2xl bg-gradient-to-l from-purple-50 via-pink-50 to-indigo-50 dark:from-slate-700/80 dark:to-slate-800/80 border border-purple-200 dark:border-slate-600 flex items-center justify-between gap-2 shadow-xs">
                           <div>
-                            <div class="text-xs font-bold text-purple-600 dark:text-purple-300">
+                            <div class="text-xs font-black text-purple-700 dark:text-purple-300">
                               المرحلة ${item.level.id} (${item.level.tier}) • ${item.level.author}
                             </div>
-                            <div class="font-extrabold text-sm sm:text-base mt-0.5">«${item.level.quoteText}»</div>
+                            <div class="font-black text-sm sm:text-base mt-0.5 text-slate-800 dark:text-white">«${item.level.quoteText}»</div>
                           </div>
-                          <div class="flex flex-col items-end gap-1">
+                          <div class="flex flex-col items-end gap-1 flex-shrink-0">
                             <span class="text-xs">${'⭐'.repeat(item.stars)}</span>
-                            <button onclick="GameController.startLevel(${item.level.id}, false)" class="text-[11px] font-bold text-pink-600 underline">
+                            <button onclick="GameController.startLevel(${item.level.id}, false)" class="px-2.5 py-1 rounded-xl bg-pink-600 text-white text-[11px] font-black shadow-xs">
                               إعادة اللعب
                             </button>
                           </div>
@@ -3927,63 +4130,48 @@ div[style*="z-index: 2147483647"],
         const ap = GameState.activePlay;
         let html = '';
 
-        // 1. نافذة التلميحات الرباعية
+        // 1. نافذة التلميحات الرباعية بستايل الواجهة الرئيسية المتوهج
         if (ap.showHintModal && ap.level) {
+          const hintOptions = [
+            { type: 'single_letter', title: '1. كشف حرف واحد', desc: 'يكشف الحرف في الخانة المحددة وجميع الأرقام المماثلة له', cost: '1 💡', bg: 'linear-gradient(145deg, #06b6d4 0%, #2563eb 100%)', border: '#7dd3fc', badgeText: '#1d4ed8' },
+            { type: 'extra_info', title: '2. معلومة إضافية عن السؤال', desc: 'يظهر شرحاً إضافياً يساعدك على استنتاج الكلمة الحالية', cost: '1 💡', bg: 'linear-gradient(145deg, #10b981 0%, #059669 100%)', border: '#6ee7b7', badgeText: '#047857' },
+            { type: 'shared_letter', title: '3. كشف حرف مشترك محوري', desc: 'يكشف أكثر حرف غير محلول تكراراً بين الكلمات والعبارة', cost: '2 💡', bg: 'linear-gradient(145deg, #a855f7 0%, #7c3aed 100%)', border: '#d8b4fe', badgeText: '#6d28d9' },
+            { type: 'full_word', title: '4. كشف كلمة كاملة', desc: 'يحل الكلمة المحددة بالكامل وينشر حروفها في اللغز', cost: '3 💡', bg: 'linear-gradient(145deg, #f59e0b 0%, #ea580c 100%)', border: '#fde68a', badgeText: '#c2410c' }
+          ];
           html += `
-            <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 flex items-center justify-center p-4">
-              <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-5 shadow-2xl border border-purple-200 dark:border-slate-700 space-y-4 animate-pop">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-lg font-black flex items-center gap-2">
+            <div class="fixed inset-0 bg-slate-900/65 backdrop-blur-md z-40 flex items-center justify-center p-4">
+              <div class="home-card-glass rounded-3xl max-w-md w-full p-5 border-2 border-purple-300 dark:border-slate-600 space-y-4 animate-pop">
+                <div class="vibrant-header-bar p-3 rounded-2xl flex items-center justify-between">
+                  <h3 class="relative z-10 text-base sm:text-lg font-black text-white flex items-center gap-2">
                     <span>💡 نظام التلميحات الذكي</span>
                   </h3>
-                  <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 font-extrabold text-xs">
+                  <span style="background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%); border-color: #fef08a;"
+                    class="relative z-10 px-3 py-1 rounded-xl border text-white font-black text-xs tabular-nums shadow-sm">
                     رصيدك: ${GameState.progress.hints} 💡
                   </span>
                 </div>
 
                 <div class="space-y-2.5">
-                  <button onclick="GameController.useHint('single_letter')"
-                    class="w-full p-3.5 rounded-2xl border border-purple-200 dark:border-slate-700 hover:bg-purple-50 dark:hover:bg-slate-700 flex items-center justify-between transition text-right">
-                    <div>
-                      <div class="font-extrabold text-sm">1. كشف حرف واحد</div>
-                      <div class="text-xs text-slate-500 dark:text-slate-400">يكشف الحرف في الخانة المحددة وجميع الأرقام المماثلة له</div>
-                    </div>
-                    <span class="px-3 py-1 rounded-xl bg-purple-600 text-white font-black text-xs">1 💡</span>
-                  </button>
-
-                  <button onclick="GameController.useHint('extra_info')"
-                    class="w-full p-3.5 rounded-2xl border border-purple-200 dark:border-slate-700 hover:bg-purple-50 dark:hover:bg-slate-700 flex items-center justify-between transition text-right">
-                    <div>
-                      <div class="font-extrabold text-sm">2. معلومة إضافية عن السؤال</div>
-                      <div class="text-xs text-slate-500 dark:text-slate-400">يظهر شرحاً إضافياً يساعدك على استنتاج الكلمة الحالية</div>
-                    </div>
-                    <span class="px-3 py-1 rounded-xl bg-purple-600 text-white font-black text-xs">1 💡</span>
-                  </button>
-
-                  <button onclick="GameController.useHint('shared_letter')"
-                    class="w-full p-3.5 rounded-2xl border border-purple-200 dark:border-slate-700 hover:bg-purple-50 dark:hover:bg-slate-700 flex items-center justify-between transition text-right">
-                    <div>
-                      <div class="font-extrabold text-sm">3. كشف حرف مشترك محوري</div>
-                      <div class="text-xs text-slate-500 dark:text-slate-400">يكشف أكثر حرف غير محلول تكراراً بين الكلمات والعبارة</div>
-                    </div>
-                    <span class="px-3 py-1 rounded-xl bg-pink-600 text-white font-black text-xs">2 💡</span>
-                  </button>
-
-                  <button onclick="GameController.useHint('full_word')"
-                    class="w-full p-3.5 rounded-2xl border border-purple-200 dark:border-slate-700 hover:bg-purple-50 dark:hover:bg-slate-700 flex items-center justify-between transition text-right">
-                    <div>
-                      <div class="font-extrabold text-sm">4. كشف كلمة كاملة</div>
-                      <div class="text-xs text-slate-500 dark:text-slate-400">يحل الكلمة المحددة بالكامل وينشر حروفها في اللغز</div>
-                    </div>
-                    <span class="px-3 py-1 rounded-xl bg-amber-500 text-slate-900 font-black text-xs">3 💡</span>
-                  </button>
+                  ${hintOptions.map(opt => `
+                    <button onclick="GameController.useHint('${opt.type}')"
+                      style="background: ${opt.bg}; border-color: ${opt.border};"
+                      class="vibrant-sub-tile w-full p-3.5 rounded-2xl border-2 text-white flex items-center justify-between gap-2 text-right shadow-md">
+                      <div class="relative z-10">
+                        <div class="font-black text-sm drop-shadow-xs">${opt.title}</div>
+                        <div class="text-xs text-white/90 font-bold mt-0.5">${opt.desc}</div>
+                      </div>
+                      <span style="color: ${opt.badgeText};" class="relative z-10 px-3 py-1.5 rounded-xl bg-white/95 font-black text-xs flex-shrink-0 shadow-sm">${opt.cost}</span>
+                    </button>
+                  `).join('')}
                 </div>
 
-                <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                  <button onclick="GameController.claimFreeHintReward()" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 underline">
-                    🎁 احصل على +2 تلميح مجاني لدعمك
+                <div class="pt-2 border-t border-purple-200/70 dark:border-slate-700 flex items-center justify-between">
+                  <button onclick="GameController.claimFreeHintReward()" class="text-xs font-black text-emerald-600 dark:text-emerald-400 underline">
+                    🎁 احصل على +2 تلميح مجاني
                   </button>
-                  <button onclick="GameController.toggleHintModal(false)" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 font-bold text-xs">
+                  <button onclick="GameController.toggleHintModal(false)"
+                    style="background: linear-gradient(145deg, #ec4899 0%, #9333ea 100%);"
+                    class="px-4 py-2 rounded-xl text-white font-black text-xs shadow-sm">
                     إغلاق
                   </button>
                 </div>
@@ -3998,40 +4186,42 @@ div[style*="z-index: 2147483647"],
           const nextLvlId = Math.min(100, ap.level.id + 1);
           html += `
             <div class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-40 flex items-center justify-center p-4">
-              <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-300 dark:border-amber-600 text-center space-y-4 animate-pop">
-                <div class="text-4xl tracking-widest">
+              <div class="home-card-glass rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-300 dark:border-amber-500 text-center space-y-4 animate-pop">
+                <div class="text-4xl tracking-widest drop-shadow">
                   ${'⭐'.repeat(res.stars)}${'☆'.repeat(3 - res.stars)}
                 </div>
                 <div>
-                  <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-extrabold text-xs">
+                  <span style="background: linear-gradient(145deg, #10b981 0%, #059669 100%);"
+                    class="px-3.5 py-1 rounded-full text-white font-black text-xs shadow-sm">
                     🎉 أحسنت! اكتملت المرحلة ${ap.level.id} (${ap.level.tier})
                   </span>
-                  <h3 class="text-xl font-black mt-2">تم كشف العبارة السرية بالكامل!</h3>
+                  <h3 class="text-xl font-black mt-2 text-slate-800 dark:text-white">تم كشف العبارة السرية بالكامل!</h3>
                 </div>
 
-                <!-- بطاقة العبارة السرية المكتشفة بالكتابة المتصلة الصحيحة -->
-                <div class="p-4 rounded-2xl bg-gradient-to-br from-purple-50 via-pink-50 to-amber-50 dark:from-slate-700 dark:to-slate-900 border border-purple-200 dark:border-slate-600 space-y-2">
-                  <p class="text-lg sm:text-xl font-black text-purple-900 dark:text-white leading-relaxed">
+                <!-- بطاقة العبارة السرية المكتشفة -->
+                <div style="background: linear-gradient(145deg, #312e81 0%, #581c87 52%, #831843 100%); border-color: #e9d5ff;"
+                  class="top-vibrant-shell p-4 rounded-3xl border-2 text-white space-y-2 shadow-lg">
+                  <p class="relative z-10 text-lg sm:text-xl font-black text-white leading-relaxed drop-shadow-xs">
                     «${ap.level.quoteText}»
                   </p>
-                  <div class="text-xs font-bold text-pink-600 dark:text-pink-400">
+                  <div class="relative z-10 text-xs font-extrabold text-amber-200">
                     — ${ap.level.author}
                   </div>
                 </div>
 
                 <!-- المكافآت المكتسبة -->
-                <div class="grid grid-cols-3 gap-2 text-xs font-extrabold">
-                  <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700">
-                    <div class="text-slate-400">الخبرة</div>
-                    <div class="text-sm text-purple-600 dark:text-purple-300">+${res.xpGained} XP</div>
+                <div class="grid grid-cols-3 gap-2 text-xs font-black text-white">
+                  <div style="background: linear-gradient(145deg, #a855f7 0%, #7c3aed 100%); border-color: #d8b4fe;" class="p-2.5 rounded-2xl border shadow-sm">
+                    <div class="text-purple-100 text-[10px]">الخبرة</div>
+                    <div class="text-sm mt-0.5 tabular-nums">+${res.xpGained} XP</div>
                   </div>
-                  <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700">
-                    <div class="text-slate-400">تلميحات مكافأة</div>
-                    <div class="text-sm text-amber-600">+${res.hintsReward} 💡</div>
+                  <div style="background: linear-gradient(145deg, #f59e0b 0%, #ea580c 100%); border-color: #fde68a;" class="p-2.5 rounded-2xl border shadow-sm">
+                    <div class="text-amber-100 text-[10px]">تلميحات</div>
+                    <div class="text-sm mt-0.5 tabular-nums">+${res.hintsReward} 💡</div>
                   </div>
-                  <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700">
-                    <div class="text-slate-400">الوقت المستغرق</div>
-                    <div class="text-sm text-emerald-600" dir="ltr">⏱️ ${res.timeFormatted}</div>
+                  <div style="background: linear-gradient(145deg, #10b981 0%, #059669 100%); border-color: #6ee7b7;" class="p-2.5 rounded-2xl border shadow-sm">
+                    <div class="text-emerald-100 text-[10px]">الوقت</div>
+                    <div class="text-sm mt-0.5 tabular-nums" dir="ltr">⏱️ ${res.timeFormatted}</div>
                   </div>
                 </div>
 
@@ -4044,45 +4234,48 @@ div[style*="z-index: 2147483647"],
                         </div>
                       </div>`
                     : res.newLevelInfo
-                    ? `<div class="px-3 py-2 rounded-xl bg-purple-50 dark:bg-slate-700/70 border border-purple-200/70 dark:border-slate-600 text-xs font-extrabold text-purple-800 dark:text-purple-200 flex items-center justify-between">
+                    ? `<div class="px-3 py-2 rounded-2xl bg-purple-100/90 dark:bg-slate-700/80 border border-purple-300 dark:border-slate-600 text-xs font-black text-purple-900 dark:text-purple-200 flex items-center justify-between">
                         <span>${res.newLevelInfo.badge} مستواك: ${res.newLevelInfo.level} (${res.newLevelInfo.title})</span>
-                        <span>${res.newLevelInfo.isMax ? 'القمة 👑' : `باقي ${res.newLevelInfo.xpRemaining} XP للترقية`}</span>
+                        <span>${res.newLevelInfo.isMax ? 'القمة 👑' : `باقي ${res.newLevelInfo.xpRemaining} XP`}</span>
                       </div>`
                     : ''
                 }
 
                 ${
                   res.newAchievements && res.newAchievements.length > 0
-                    ? `<div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-300 text-xs font-bold text-amber-800 dark:text-amber-200">
+                    ? `<div class="p-2.5 rounded-2xl bg-amber-100 dark:bg-amber-950/60 border border-amber-400 text-xs font-black text-amber-900 dark:text-amber-200">
                         🏆 إنجاز جديد: ${res.newAchievements.map(a => a.title).join('، ')}
                       </div>`
                     : ''
                 }
 
                 <!-- أزرار المرحلة التالية وإعادة اللعب -->
-                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
                   ${
                     GameState.isDailyMode
                       ? `<button onclick="GameController.goToDaily()"
-                          class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-600 text-white font-black text-base shadow-lg hover:opacity-95 transition">
-                          قائمة التحديات اليومية (50 يوم) ←
+                          style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); border-color: #fde68a;"
+                          class="flex-1 py-3.5 px-5 rounded-2xl border-2 text-white font-black text-base shadow-lg hover:opacity-95 transition">
+                          قائمة التحديات اليومية ←
                         </button>`
                       : GameState.activeCategoryId
                       ? `<button onclick="GameController.startLevel(${Math.min(50, ap.level.id + 1)}, false, '${GameState.activeCategoryId}')"
-                          class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-l from-pink-500 to-purple-600 text-white font-black text-base shadow-lg hover:opacity-95 transition">
-                          اللغز التالي في ${ap.level.categoryName} (${Math.min(50, ap.level.id + 1)}) ←
+                          style="background: linear-gradient(135deg, #ec4899 0%, #9333ea 52%, #4338ca 100%); border-color: #f5d0fe;"
+                          class="flex-1 py-3.5 px-5 rounded-2xl border-2 text-white font-black text-base shadow-lg hover:opacity-95 transition">
+                          اللغز التالي (${Math.min(50, ap.level.id + 1)}) ←
                         </button>`
                       : `<button onclick="GameController.startLevel(${nextLvlId}, false)"
-                          class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-l from-pink-500 to-purple-600 text-white font-black text-base shadow-lg hover:opacity-95 transition">
+                          style="background: linear-gradient(135deg, #ec4899 0%, #9333ea 52%, #4338ca 100%); border-color: #f5d0fe;"
+                          class="flex-1 py-3.5 px-5 rounded-2xl border-2 text-white font-black text-base shadow-lg hover:opacity-95 transition">
                           المرحلة التالية (${nextLvlId}) ←
                         </button>`
                   }
                   <button onclick="GameController.replayCurrentLevel()"
-                    class="py-3.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-700 font-bold text-xs">
+                    class="py-3.5 px-4 rounded-2xl bg-slate-200/90 dark:bg-slate-700 font-black text-xs">
                     🔄 إعادة اللعب
                   </button>
                 </div>
-                <button onclick="${GameState.isDailyMode ? 'GameController.goHome()' : GameState.activeCategoryId ? `GameController.openCategoryPage('${GameState.activeCategoryId}')` : 'GameController.goToLevels()'}" class="text-xs font-bold text-slate-400 underline">
+                <button onclick="${GameState.isDailyMode ? 'GameController.goHome()' : GameState.activeCategoryId ? `GameController.openCategoryPage('${GameState.activeCategoryId}')` : 'GameController.goToLevels()'}" class="text-xs font-extrabold text-purple-600 dark:text-purple-300 underline">
                   ${GameState.isDailyMode ? 'العودة إلى الرئيسية' : GameState.activeCategoryId ? `العودة إلى قسم ${ap.level.categoryName}` : 'العودة إلى خريطة المراحل'}
                 </button>
               </div>
@@ -4090,49 +4283,51 @@ div[style*="z-index: 2147483647"],
           `;
         }
 
-        // 3. نافذة الإعدادات
+        // 3. نافذة الإعدادات بستايل الواجهة الرئيسية المتوهج
         if (ap.showSettingsModal) {
           const s = GameState.progress.settings;
           const cloudCardHtml = (typeof CloudSyncManager !== 'undefined') ? CloudSyncManager.renderSettingsCard() : '';
           html += `
-            <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 flex items-center justify-center p-4 overflow-y-auto">
-              <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 animate-pop my-auto">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-lg font-black">⚙️ إعدادات اللعبة</h3>
-                  <button onclick="GameController.closeSettings()" class="text-slate-400 font-bold">✕</button>
+            <div class="fixed inset-0 bg-slate-900/65 backdrop-blur-md z-40 flex items-center justify-center p-4 overflow-y-auto">
+              <div class="home-card-glass rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-purple-300 dark:border-slate-600 space-y-4 animate-pop my-auto">
+                <div class="vibrant-header-bar p-3 rounded-2xl flex items-center justify-between">
+                  <h3 class="relative z-10 text-base sm:text-lg font-black text-white">⚙️ إعدادات اللعبة</h3>
+                  <button onclick="GameController.closeSettings()" class="relative z-10 w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 text-white font-black">✕</button>
                 </div>
 
                 ${cloudCardHtml}
 
-                <div class="space-y-3 text-sm font-bold">
-                  <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/60 cursor-pointer">
+                <div class="space-y-2.5 text-sm font-black">
+                  <label class="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-l from-purple-50 to-indigo-50 dark:from-slate-700/80 dark:to-slate-800/80 border border-purple-200 dark:border-slate-600 cursor-pointer">
                     <span>🎧 موسيقى الخلفية</span>
                     <input type="checkbox" ${s.bgMusic !== false ? 'checked' : ''} onchange="GameController.toggleSetting('bgMusic')" class="w-5 h-5 accent-purple-600" />
                   </label>
 
-                  <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/60 cursor-pointer">
+                  <label class="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-l from-pink-50 to-purple-50 dark:from-slate-700/80 dark:to-slate-800/80 border border-purple-200 dark:border-slate-600 cursor-pointer">
                     <span>🔊 المؤثرات الصوتية</span>
                     <input type="checkbox" ${s.sound ? 'checked' : ''} onchange="GameController.toggleSetting('sound')" class="w-5 h-5 accent-purple-600" />
                   </label>
 
-                  <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/60 cursor-pointer">
+                  <label class="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-l from-indigo-50 to-blue-50 dark:from-slate-700/80 dark:to-slate-800/80 border border-purple-200 dark:border-slate-600 cursor-pointer">
                     <span>🌙 الوضع الليلي المريح للعين</span>
                     <input type="checkbox" ${s.darkMode ? 'checked' : ''} onchange="GameController.toggleSetting('darkMode')" class="w-5 h-5 accent-purple-600" />
                   </label>
 
-                  <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/60 cursor-pointer">
+                  <label class="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-l from-emerald-50 to-teal-50 dark:from-slate-700/80 dark:to-slate-800/80 border border-purple-200 dark:border-slate-600 cursor-pointer">
                     <span>⏭️ الانتقال التلقائي للخانة التالية</span>
                     <input type="checkbox" ${s.autoAdvanceCell ? 'checked' : ''} onchange="GameController.toggleSetting('autoAdvanceCell')" class="w-5 h-5 accent-purple-600" />
                   </label>
 
-                  <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/60 cursor-pointer">
+                  <label class="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50 dark:from-slate-700/80 dark:to-slate-800/80 border border-purple-200 dark:border-slate-600 cursor-pointer">
                     <span>🔔 إشعارات التذكير عند إغلاق اللعبة</span>
                     <input type="checkbox" ${s.notifications !== false ? 'checked' : ''} onchange="GameController.toggleSetting('notifications')" class="w-5 h-5 accent-purple-600" />
                   </label>
                 </div>
 
-                <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-center">
-                                    <button onclick="GameController.closeSettings()" class="px-5 py-2 rounded-xl bg-purple-600 text-white font-bold text-xs">
+                <div class="pt-2 border-t border-purple-200/70 dark:border-slate-700 flex items-center justify-center">
+                  <button onclick="GameController.closeSettings()"
+                    style="background: linear-gradient(135deg, #ec4899 0%, #9333ea 52%, #4338ca 100%); border-color: #f5d0fe;"
+                    class="w-full py-2.5 px-5 rounded-2xl border-2 text-white font-black text-xs sm:text-sm shadow-md">
                     حفظ وإغلاق
                   </button>
                 </div>
@@ -4145,11 +4340,11 @@ div[style*="z-index: 2147483647"],
         if (ap.showValidatorModal) {
           const val = PuzzleEngine.validationSummary;
           html += `
-            <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 flex items-center justify-center p-4">
-              <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 animate-pop">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-lg font-black">✅ تقرير المدقق الآلي للألغاز (100 مرحلة)</h3>
-                  <button onclick="GameController.closeValidatorModal()" class="text-slate-400 font-bold">✕</button>
+            <div class="fixed inset-0 bg-slate-900/65 backdrop-blur-md z-40 flex items-center justify-center p-4">
+              <div class="home-card-glass rounded-3xl max-w-lg w-full p-5 shadow-2xl border-2 border-purple-300 dark:border-slate-600 space-y-4 animate-pop">
+                <div class="vibrant-header-bar p-3 rounded-2xl flex items-center justify-between">
+                  <h3 class="relative z-10 text-base font-black text-white">✅ تقرير المدقق الآلي للألغاز</h3>
+                  <button onclick="GameController.closeValidatorModal()" class="relative z-10 w-8 h-8 rounded-xl bg-white/20 text-white font-black">✕</button>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 text-xs space-y-1.5 font-bold text-emerald-900 dark:text-emerald-200">
                   <div>• إجمالي المراحل المفحوصة آلياً: ${val.totalChecked} مرحلة</div>
@@ -4166,7 +4361,9 @@ div[style*="z-index: 2147483647"],
                   `).join('')}
                 </div>
                 <div class="text-left">
-                  <button onclick="GameController.closeValidatorModal()" class="px-5 py-2 rounded-xl bg-purple-600 text-white font-bold text-xs">
+                  <button onclick="GameController.closeValidatorModal()"
+                    style="background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%);"
+                    class="w-full py-2.5 rounded-2xl text-white font-black text-xs">
                     إغلاق
                   </button>
                 </div>
@@ -4179,34 +4376,34 @@ div[style*="z-index: 2147483647"],
         if (ap.showLevelsInfoModal) {
           const info = GameState.getPlayerLevelInfo();
           html += `
-            <div class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-40 flex items-center justify-center p-4">
-              <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-5 shadow-2xl border border-purple-200 dark:border-slate-700 space-y-4 animate-pop">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <h3 class="text-lg font-black flex items-center gap-2">
+            <div class="fixed inset-0 bg-slate-900/65 backdrop-blur-md z-40 flex items-center justify-center p-4">
+              <div class="home-card-glass rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-purple-300 dark:border-slate-600 space-y-4 animate-pop">
+                <div class="vibrant-header-bar p-3 rounded-2xl flex items-center justify-between">
+                  <div class="relative z-10">
+                    <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
                       <span>🏅 سلم المستويات (1 - 10)</span>
                     </h3>
-                    <p class="text-xs font-bold text-slate-400">اجمع نقاط الخبرة (XP) من حل المراحل لترتقي بلقبك</p>
+                    <p class="text-[11px] font-bold text-indigo-100">اجمع نقاط الخبرة (XP) لترتقي بلقبك</p>
                   </div>
-                  <button onclick="GameController.closeLevelsInfoModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-500 font-black">✕</button>
+                  <button onclick="GameController.closeLevelsInfoModal()" class="relative z-10 w-8 h-8 rounded-xl bg-white/20 text-white font-black">✕</button>
                 </div>
 
                 <!-- بطاقة المستوى الحالي -->
-                <div class="p-3.5 rounded-2xl bg-gradient-to-l ${info.color} text-white shadow-md space-y-2">
-                  <div class="flex items-center justify-between">
+                <div class="top-vibrant-shell p-3.5 rounded-3xl bg-gradient-to-l ${info.color} border-2 border-white/50 text-white shadow-lg space-y-2">
+                  <div class="relative z-10 flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
-                      <span class="text-2xl">${info.badge}</span>
+                      <span class="text-2xl drop-shadow">${info.badge}</span>
                       <div>
-                        <div class="text-xs font-bold opacity-90">مستواك الحالي • المستوى ${info.level} من 10</div>
-                        <div class="text-lg font-black">${info.title}</div>
+                        <div class="text-xs font-extrabold opacity-90">مستواك الحالي • المستوى ${info.level} من 10</div>
+                        <div class="text-lg font-black drop-shadow-xs">${info.title}</div>
                       </div>
                     </div>
-                    <span class="px-3 py-1 rounded-xl bg-white/20 text-xs font-black">${info.xp} XP</span>
+                    <span class="px-3 py-1 rounded-xl bg-white/25 border border-white/30 text-xs font-black tabular-nums">${info.xp} XP</span>
                   </div>
-                  <div class="w-full h-2 bg-black/20 rounded-full overflow-hidden">
+                  <div class="relative z-10 w-full h-2 bg-black/25 rounded-full overflow-hidden p-[1px]">
                     <div class="h-full bg-white rounded-full transition-all duration-500" style="width: ${info.progressPct}%"></div>
                   </div>
-                  <div class="text-[11px] font-bold opacity-95 text-left">
+                  <div class="relative z-10 text-[11px] font-extrabold opacity-95 text-left">
                     ${info.isMax ? '🎉 بلغت أعلى مستوى في اللعبة!' : `المستوى التالي (${info.nextTitle}) عند ${info.nextMinXp} XP`}
                   </div>
                 </div>
@@ -4217,15 +4414,15 @@ div[style*="z-index: 2147483647"],
                     const isCurrent = item.level === info.level;
                     const isUnlocked = info.xp >= item.minXp;
                     return `
-                      <div class="p-2.5 px-3 rounded-2xl border flex items-center justify-between transition ${
+                      <div class="p-2.5 px-3 rounded-2xl border-2 flex items-center justify-between transition ${
                         isCurrent
-                          ? 'bg-purple-50 dark:bg-purple-950/50 border-purple-400 shadow-sm'
+                          ? 'bg-gradient-to-l from-purple-100 to-pink-100 dark:from-purple-950/70 dark:to-pink-950/50 border-purple-400 shadow-sm'
                           : isUnlocked
-                          ? 'bg-emerald-50/50 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-800/60'
+                          ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800/60'
                           : 'bg-slate-50/80 dark:bg-slate-800/50 border-slate-200/70 dark:border-slate-700 opacity-65'
                       }">
                         <div class="flex items-center gap-2.5">
-                          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr ${item.color} flex items-center justify-center text-base text-white shadow-xs">
+                          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr ${item.color} flex items-center justify-center text-base text-white shadow-sm flex-shrink-0">
                             ${item.badge}
                           </div>
                           <div>
@@ -4237,7 +4434,7 @@ div[style*="z-index: 2147483647"],
                           </div>
                         </div>
                         <div class="text-left flex-shrink-0">
-                          <span class="text-xs font-black ${isUnlocked ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">
+                          <span class="text-xs font-black tabular-nums ${isUnlocked ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">
                             ${item.minXp} XP
                           </span>
                         </div>
@@ -4246,8 +4443,10 @@ div[style*="z-index: 2147483647"],
                   }).join('')}
                 </div>
 
-                <div class="text-left pt-1">
-                  <button onclick="GameController.closeLevelsInfoModal()" class="w-full py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs transition">
+                <div class="pt-1">
+                  <button onclick="GameController.closeLevelsInfoModal()"
+                    style="background: linear-gradient(135deg, #ec4899 0%, #9333ea 52%, #4338ca 100%); border-color: #f5d0fe;"
+                    class="w-full py-2.5 rounded-2xl border-2 text-white font-black text-xs sm:text-sm shadow-md transition">
                     حسناً
                   </button>
                 </div>
@@ -4985,9 +5184,9 @@ div[style*="z-index: 2147483647"],
   NotificationManager.init();
 </script>
 <script>
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js');
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
 </script>
