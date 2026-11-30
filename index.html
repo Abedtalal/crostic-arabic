@@ -3898,27 +3898,20 @@ div[style*="z-index: 2147483647"],
         const currentClue = lvl.clues[ap.selectedClueIdx] || lvl.clues[0];
 
         return `
-          <div class="relative flex-1 flex flex-col h-screen max-h-screen overflow-hidden">
-            <!-- خلفيات ضوئية زخرفية متناغمة مع الواجهة الرئيسية -->
-            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-pink-400/20 dark:bg-pink-600/15 blur-3xl"></div>
-            <div class="pointer-events-none absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-purple-400/20 dark:bg-purple-600/15 blur-3xl"></div>
-
-            <!-- 1. الشريط العلوي المتألق للمرحلة (متناسق مع شريط الواجهة الرئيسية) -->
-            <header
-              style="background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 52%, #1d4ed8 100%); border-color: #c4b5fd; box-shadow: 0 8px 22px -6px rgba(79, 70, 229, 0.5);"
-              class="relative z-10 border-b-2 px-3 py-2 flex items-center justify-between gap-2 flex-shrink-0 text-white">
+          <div class="flex-1 flex flex-col h-screen max-h-screen overflow-hidden">
+            <!-- 1. الشريط العلوي للمرحلة -->
+            <header class="bg-white/95 dark:bg-slate-900/95 border-b border-purple-100 dark:border-slate-800 px-3 py-2 flex items-center justify-between gap-2 flex-shrink-0">
               <div class="flex items-center gap-2">
-                <button onclick="${GameState.isDailyMode ? 'GameController.goToDaily()' : GameState.activeCategoryId ? `GameController.openCategoryPage('${GameState.activeCategoryId}')` : 'GameController.goToLevels()'}"
-                  class="top-pill-vibrant px-2.5 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 border border-white/40 text-white font-black text-xs flex items-center gap-1 shadow-xs">
+                <button onclick="${GameState.isDailyMode ? 'GameController.goToDaily()' : GameState.activeCategoryId ? `GameController.openCategoryPage('${GameState.activeCategoryId}')` : 'GameController.goToLevels()'}" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 font-bold text-xs flex items-center gap-1">
                   <span>→</span>
                   <span class="hidden sm:inline">${GameState.isDailyMode ? 'التحديات' : GameState.activeCategoryId ? 'الأقسام' : 'المراحل'}</span>
                 </button>
                 <div>
                   <div class="flex items-center gap-1.5">
-                    <span class="font-black text-sm sm:text-base drop-shadow-xs">
+                    <span class="font-black text-sm sm:text-base">
                       ${GameState.isDailyMode ? `🔥 تحدي اليوم ${lvl.id}/50` : GameState.activeCategoryId ? `${lvl.categoryIcon || '🎯'} ${lvl.categoryName} • ${lvl.id}/50` : `المرحلة ${lvl.id}`}
                     </span>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/25 border border-white/35 text-amber-200 font-black">
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/70 text-purple-700 dark:text-purple-300 font-extrabold">
                       ${lvl.tier}
                     </span>
                   </div>
@@ -3927,61 +3920,51 @@ div[style*="z-index: 2147483647"],
 
               <!-- شريط تقدم العبارة السرية -->
               <div class="flex-1 max-w-xs mx-2">
-                <div class="flex justify-between text-[11px] font-black text-indigo-100 mb-0.5">
-                  <span>العبارة السرية</span>
-                  <span class="text-amber-200 tabular-nums">${progressPct}%</span>
+                <div class="flex justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">
+                  <span>كشف العبارة السرية</span>
+                  <span>${progressPct}%</span>
                 </div>
-                <div class="w-full h-2 bg-black/25 rounded-full overflow-hidden p-[1px]">
-                  <div class="h-full bg-gradient-to-l from-amber-300 via-pink-400 to-white rounded-full transition-[width] duration-150" style="width: ${progressPct}%"></div>
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-l from-pink-500 to-purple-600 transition-[width] duration-150" style="width: ${progressPct}%"></div>
                 </div>
               </div>
 
-              <!-- كبسولات التلميحات، المسح، والإعدادات المتوهجة -->
+              <!-- التلميحات، المسح، والإعدادات -->
               <div class="flex items-center gap-1.5">
                 <button onclick="GameController.toggleHintModal(true)"
-                  style="background: linear-gradient(145deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%); border-color: #fef08a; box-shadow: 0 4px 10px -2px rgba(245, 158, 11, 0.5);"
-                  class="top-pill-vibrant px-2.5 py-1.5 rounded-xl border text-white font-black text-xs flex items-center gap-1">
+                  class="px-2.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/80 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 font-extrabold text-xs flex items-center gap-1 shadow-sm hover:scale-105 transition">
                   <span>💡 تلميح</span>
-                  <span class="bg-slate-900/80 text-amber-300 px-1.5 py-0.2 rounded-md text-[10px] tabular-nums">${GameState.progress.hints}</span>
+                  <span class="bg-amber-500 text-white px-1.5 rounded-md text-[11px]">${GameState.progress.hints}</span>
                 </button>
                 <button onclick="GameController.handleClearCurrent()" title="إعادة مسح الإجابات"
-                  style="background: linear-gradient(145deg, #f43f5e 0%, #db2777 55%, #9d174d 100%); border-color: #fbcfe8;"
-                  class="top-pill-vibrant w-8 h-8 rounded-xl border flex items-center justify-center text-white text-xs shadow-xs">
+                  class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 text-xs">
                   🔄
                 </button>
                 <button onclick="GameController.openSettings()" title="الإعدادات"
-                  style="background: linear-gradient(145deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%); border-color: #bae6fd;"
-                  class="top-pill-vibrant w-8 h-8 rounded-xl border flex items-center justify-center text-white text-xs shadow-xs">
+                  class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs">
                   ⚙️
                 </button>
               </div>
             </header>
 
-            <!-- 2. منطقة العبارة السرية المشفرة (بطاقة ملكية متوهجة متناسقة مع بطاقة اللغز الرئيسية) -->
-            <section
-              style="background: linear-gradient(145deg, #312e81 0%, #581c87 52%, #831843 100%); border-color: #e9d5ff; box-shadow: 0 10px 24px -6px rgba(88, 28, 135, 0.45);"
-              class="relative z-10 border-b-2 px-3 py-2.5 flex-shrink-0 text-white overflow-hidden">
-              <span style="background: rgba(244, 114, 182, 0.22);" class="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full blur-md"></span>
-              <span style="background: rgba(129, 140, 248, 0.22);" class="pointer-events-none absolute -bottom-8 -left-8 w-24 h-24 rounded-full blur-md"></span>
-
-              <div class="relative z-10 flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-black text-amber-200 flex items-center gap-1 drop-shadow-xs">
+            <!-- 2. منطقة العبارة السرية المشفرة (ثابتة في الأعلى مع تمرير مريح) -->
+            <section class="bg-gradient-to-b from-white to-purple-50/70 dark:from-slate-900 dark:to-slate-800/90 border-b border-purple-200/70 dark:border-slate-700 px-3 py-2.5 shadow-sm flex-shrink-0">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-extrabold text-purple-700 dark:text-purple-300 flex items-center gap-1">
                   <span>🔐 العبارة السرية المخفية</span>
-                  <span class="text-purple-200 font-bold">(${lvl.author})</span>
+                  <span class="text-slate-400 font-normal">(${lvl.author})</span>
                 </span>
-                <span id="play-timer-badge"
-                  style="background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.3);"
-                  class="text-[11px] font-black px-2.5 py-0.5 rounded-full border text-white tabular-nums shadow-xs">
+                <span id="play-timer-badge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-purple-100/80 dark:bg-slate-700 text-purple-800 dark:text-purple-200">
                   ⏱️ ${this.formatTime(ap.elapsedSec)} ${(ap.elapsedSec || 0) < 60 ? '⭐⭐⭐' : (ap.elapsedSec || 0) <= 180 ? '⭐⭐☆' : '⭐☆☆'}
                 </span>
               </div>
 
               <!-- كلمات العبارة السرية -->
-              <div class="relative z-10 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 max-h-32 overflow-y-auto py-1">
+              <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 max-h-32 overflow-y-auto py-1">
                 ${lvl.quoteWords.map((qw, wIdx) => {
                   const isQuoteWordSolved = qw.cells.every(c => ap.revealedNumbers.has(c.number));
                   return `
-                    <div class="inline-flex items-center gap-1 bg-white/15 backdrop-blur-sm px-1.5 py-1 rounded-xl border ${isQuoteWordSolved ? 'border-emerald-300 bg-emerald-500/25' : 'border-white/25'}">
+                    <div class="inline-flex items-center gap-1 bg-white/70 dark:bg-slate-800/70 px-1.5 py-1 rounded-xl border ${isQuoteWordSolved ? 'border-emerald-300 dark:border-emerald-700' : 'border-purple-100 dark:border-slate-700'}">
                       ${qw.cells.map((cell, cIdx) => {
                         const isRevealed = ap.revealedNumbers.has(cell.number);
                         const isCursor = ap.focusMode === 'quote' && ap.selectedQuoteWordIdx === wIdx && ap.selectedQuoteCellIdx === cIdx;
@@ -4002,39 +3985,37 @@ div[style*="z-index: 2147483647"],
               </div>
             </section>
 
-            <!-- 3. شريط السؤال المحدد حالياً (تدرج فوشيا وبنفسجي لامع مطابق لأزرار الرئيسية) -->
-            <div
-              style="background: linear-gradient(135deg, #ec4899 0%, #9333ea 52%, #4338ca 100%); border-color: #f5d0fe;"
-              class="relative z-10 text-white px-3.5 py-2 border-b flex items-center justify-between gap-2 shadow-md flex-shrink-0">
+            <!-- 3. شريط السؤال المحدد حالياً -->
+            <div class="bg-gradient-to-l from-pink-600 via-purple-600 to-indigo-600 text-white px-3.5 py-2 flex items-center justify-between gap-2 shadow flex-shrink-0">
               <div class="flex-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[11px] bg-white/25 border border-white/35 px-2.5 py-0.5 rounded-full font-black">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-md font-extrabold">
                     سؤال ${ap.selectedClueIdx + 1} من ${lvl.clues.length}
                   </span>
                   ${
                     ap.extraHintClues.has(ap.selectedClueIdx)
-                      ? `<span class="text-[11px] bg-amber-300 text-slate-900 px-2.5 py-0.5 rounded-full font-black shadow-xs">💡 تلميح: ${currentClue.extraHint}</span>`
+                      ? `<span class="text-[11px] bg-amber-300 text-slate-900 px-2 py-0.5 rounded-md font-extrabold">💡 تلميح: ${currentClue.extraHint}</span>`
                       : ''
                   }
                 </div>
-                <div class="font-black text-xs sm:text-sm mt-1 leading-snug drop-shadow-xs">
+                <div class="font-extrabold text-xs sm:text-sm mt-0.5 leading-snug">
                   ${currentClue.clue}
                 </div>
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1">
                 <button onclick="GameController.selectClueCell(${(ap.selectedClueIdx - 1 + lvl.clues.length) % lvl.clues.length}, 0)"
-                  class="w-8 h-8 rounded-xl bg-white/25 hover:bg-white/35 border border-white/40 flex items-center justify-center font-black text-xs shadow-xs" title="السؤال السابق">
+                  class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold text-xs" title="السؤال السابق">
                   ▲
                 </button>
                 <button onclick="GameController.selectClueCell(${(ap.selectedClueIdx + 1) % lvl.clues.length}, 0)"
-                  class="w-8 h-8 rounded-xl bg-white/25 hover:bg-white/35 border border-white/40 flex items-center justify-center font-black text-xs shadow-xs" title="السؤال التالي">
+                  class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold text-xs" title="السؤال التالي">
                   ▼
                 </button>
               </div>
             </div>
 
-            <!-- 4. قائمة الكلمات المشفرة والتعريفات (بطاقات زجاجية أنيقة متناسقة مع بطاقات الرئيسية) -->
-            <main class="relative z-10 flex-1 overflow-y-auto p-3 space-y-2.5">
+            <!-- 4. قائمة الكلمات المشفرة والتعريفات (قابلة للتمرير) -->
+            <main class="flex-1 overflow-y-auto p-3 space-y-2.5">
               ${lvl.clues.map((clue, clIdx) => {
                 const isSelectedClue = ap.selectedClueIdx === clIdx;
                 const isClueSolved = clue.cells.every(c => ap.revealedNumbers.has(c.number));
@@ -4042,32 +4023,32 @@ div[style*="z-index: 2147483647"],
 
                 return `
                   <div onclick="GameController.selectClueCell(${clIdx}, 0)"
-                    class="p-3 rounded-2xl transition-all duration-150 border-2 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
+                    class="p-3 rounded-2xl transition-colors duration-100 border-2 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
                       isSelectedClue
-                        ? 'bg-gradient-to-l from-pink-50 via-purple-50 to-indigo-50 dark:from-purple-950/80 dark:via-slate-800 dark:to-indigo-950/80 border-pink-500 shadow-lg shadow-purple-500/20'
+                        ? 'bg-white dark:bg-slate-800 border-pink-500 shadow-md'
                         : isClueSolved
-                        ? 'bg-gradient-to-l from-emerald-50 to-teal-50/90 dark:from-emerald-950/50 dark:to-slate-800/80 border-emerald-400 dark:border-emerald-700 shadow-sm'
-                        : 'home-card-glass border-purple-200/80 dark:border-slate-700 hover:border-purple-400'
+                        ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800/70'
+                        : 'bg-white/85 dark:bg-slate-800/75 border-slate-200/80 dark:border-slate-700 hover:border-purple-300'
                     }">
                     <!-- نص التعريف والسؤال -->
                     <div class="flex-1 space-y-1">
                       <div class="flex items-center gap-2">
-                        <span class="w-7 h-7 rounded-xl text-xs font-black flex items-center justify-center shadow-xs flex-shrink-0 ${
+                        <span class="w-6 h-6 rounded-lg text-xs font-black flex items-center justify-center ${
                           isClueSolved
-                            ? 'bg-gradient-to-tr from-emerald-500 to-teal-600 text-white'
+                            ? 'bg-emerald-500 text-white'
                             : isSelectedClue
-                            ? 'bg-gradient-to-tr from-pink-500 to-purple-600 text-white'
-                            : 'bg-gradient-to-tr from-purple-100 to-indigo-100 dark:from-slate-700 dark:to-slate-600 text-purple-800 dark:text-slate-200 border border-purple-200 dark:border-slate-500'
+                            ? 'bg-pink-500 text-white'
+                            : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
                         }">
                           ${isClueSolved ? '✓' : clIdx + 1}
                         </span>
-                        <p class="font-extrabold text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100">
+                        <p class="font-bold text-xs sm:text-sm leading-relaxed">
                           ${clue.clue}
                         </p>
                       </div>
                       ${
                         hasExtra
-                          ? `<div class="text-xs font-extrabold text-amber-800 dark:text-amber-200 bg-amber-100/90 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 px-2.5 py-1 rounded-xl inline-block">
+                          ? `<div class="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 px-2.5 py-1 rounded-lg inline-block">
                               💡 معلومة إضافية: ${clue.extraHint}
                             </div>`
                           : ''
@@ -4078,7 +4059,7 @@ div[style*="z-index: 2147483647"],
                     <div class="flex items-center gap-2 self-end sm:self-center">
                       ${
                         isClueSolved
-                          ? `<span class="px-3 py-1 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-600 text-white font-black text-xs shadow-xs">
+                          ? `<span class="px-2.5 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200 font-black text-xs">
                               ${clue.answerDisplay}
                             </span>`
                           : ''
@@ -4106,10 +4087,8 @@ div[style*="z-index: 2147483647"],
               }).join('')}
             </main>
 
-            <!-- 5. لوحة المفاتيح العربية التفاعلية بستايل متوهج متناغم -->
-            <footer
-              style="background: linear-gradient(180deg, rgba(243, 232, 255, 0.94) 0%, rgba(238, 242, 255, 0.98) 100%);"
-              class="relative z-10 dark:bg-slate-900/95 border-t-2 border-purple-200 dark:border-slate-700 p-2 sm:p-3 flex-shrink-0 backdrop-blur-md">
+            <!-- 5. لوحة المفاتيح العربية التفاعلية -->
+            <footer class="bg-slate-100/95 dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-800 p-2 sm:p-3 flex-shrink-0">
               <div class="max-w-2xl mx-auto space-y-1.5">
                 ${ArabicEngine.keyboardRows.map((row, rIdx) => `
                   <div class="flex justify-center gap-1 sm:gap-1.5">
@@ -4120,7 +4099,7 @@ div[style*="z-index: 2147483647"],
 
                       return `
                         <button onclick="GameController.handleLetterInput('${keyChar}')"
-                          class="kb-key flex-1 max-w-[44px] ${isDiscovered ? 'kb-complete' : 'border-purple-200/90 hover:border-pink-400'}">
+                          class="kb-key flex-1 max-w-[44px] ${isDiscovered ? 'kb-complete' : ''}">
                           <span>${keyChar}</span>
                           ${
                             mappedNum && isDiscovered
@@ -4133,8 +4112,7 @@ div[style*="z-index: 2147483647"],
                     ${
                       rIdx === 2
                         ? `<button onclick="GameController.toggleHintModal(true)"
-                            style="background: linear-gradient(145deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%); border-color: #fef08a;"
-                            class="kb-key px-2.5 text-white font-black text-xs shadow-sm">
+                            class="kb-key px-2.5 bg-amber-400 dark:bg-amber-500 text-slate-900 font-black text-xs">
                             💡 تلميح
                           </button>`
                         : ''
@@ -4827,7 +4805,7 @@ div[style*="z-index: 2147483647"],
 
   /********************************************************************
    * 11. نظام المزامنة والحفظ السحابي عبر Google (FIREBASE CLOUD SYNC)
-   *     مُحسّن بالكامل للعمل أوفلاين وأونلاين وتطبيقات APK دون أخطاء اتصال
+   *     آمن 100% للعمل أوفلاين دون أي توقف أو أخطاء عند غياب الإنترنت
    ********************************************************************/
   const CloudSyncManager = {
     app: null,
@@ -4838,10 +4816,9 @@ div[style*="z-index: 2147483647"],
     isAvailable: false,
     isSyncing: false,
     statusMessage: '',
-    statusType: 'info', // 'info' | 'success' | 'warning'
+    statusType: 'info', // 'info' | 'success' | 'error'
     lastSyncTime: null,
     autoSaveTimer: null,
-    LOCAL_CLOUD_BACKUP_KEY: 'crostic_arabic_cloud_backup_v1',
 
     firebaseConfig: {
       apiKey: "AIzaSyDSellY49Q_WO7Gr5i1BD-HoL4aGdfwnXk",
@@ -4851,30 +4828,6 @@ div[style*="z-index: 2147483647"],
       messagingSenderId: "806562304336",
       appId: "1:806562304336:web:bb28b43cfd8f6fcb645c55",
       measurementId: "G-PK0N787KXX"
-    },
-
-    saveLocalCloudBackup(uid) {
-      try {
-        if (!uid) return;
-        const payload = {
-          uid,
-          progress: JSON.parse(JSON.stringify(GameState.progress)),
-          updatedAt: new Date().toISOString()
-        };
-        localStorage.setItem(`${this.LOCAL_CLOUD_BACKUP_KEY}_${uid}`, JSON.stringify(payload));
-      } catch (e) {}
-    },
-
-    loadLocalCloudBackup(uid) {
-      try {
-        if (!uid) return null;
-        const raw = localStorage.getItem(`${this.LOCAL_CLOUD_BACKUP_KEY}_${uid}`);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return parsed && parsed.progress ? parsed.progress : null;
-      } catch (e) {
-        return null;
-      }
     },
 
     init() {
@@ -4895,9 +4848,6 @@ div[style*="z-index: 2147483647"],
         if (typeof firebase.firestore === 'function') {
           this.db = firebase.firestore();
           try {
-            this.db.settings({ merge: true });
-          } catch (e) {}
-          try {
             this.db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
           } catch (e) {}
         }
@@ -4909,19 +4859,14 @@ div[style*="z-index: 2147483647"],
 
         if (this.auth) {
           this.isAvailable = true;
+          // معالجة نتيجة تسجيل الدخول عبر Redirect إن وُجدت
           this.auth.getRedirectResult().catch(() => {});
 
           this.auth.onAuthStateChanged(async (user) => {
             this.user = user || null;
             if (user) {
-              // استرجاع النسخة الاحتياطية المحلية المرتبطة بالحساب فوراً
-              const cachedBackup = this.loadLocalCloudBackup(user.uid);
-              if (cachedBackup) {
-                GameState.progress = this.mergeProgress(GameState.progress, cachedBackup);
-                GameState.save(true);
-              }
               this.statusType = 'success';
-              this.statusMessage = 'تقدمك محفوظ ومرتبط بحسابك بأمان.';
+              this.statusMessage = 'متصل بحساب Google — جارٍ مزامنة التقدم...';
               this.refreshUI();
               await this.syncWithCloud(false);
             } else {
@@ -4931,6 +4876,7 @@ div[style*="z-index: 2147483647"],
           });
         }
       } catch (e) {
+        // في وضع الأوفلاين أو عند حظر الشبكة تعمل اللعبة بشكل طبيعي تماماً
         this.isAvailable = false;
       }
 
@@ -4956,14 +4902,14 @@ div[style*="z-index: 2147483647"],
 
     async signInWithGoogle() {
       if (!navigator.onLine) {
-        this.statusType = 'info';
-        this.statusMessage = 'أنت في وضع الأوفلاين حالياً — تقدمك محفوظ محلياً بأمان.';
+        this.statusType = 'error';
+        this.statusMessage = 'لا يوجد اتصال بالإنترنت حالياً. تقدمك محفوظ محلياً بأمان.';
         this.refreshUI();
         return;
       }
       if (!this.isAvailable || !this.auth) {
-        this.statusType = 'info';
-        this.statusMessage = 'اللعبة تعمل حالياً في وضع الأوفلاين المحلي، وتقدمك محفوظ تلقائياً على جهازك.';
+        this.statusType = 'error';
+        this.statusMessage = 'تعذر تحميل خدمة Google حالياً. تأكد من اتصالك بالإنترنت وأعد المحاولة.';
         this.refreshUI();
         return;
       }
@@ -4979,6 +4925,7 @@ div[style*="z-index: 2147483647"],
 
         await this.auth.signInWithPopup(provider);
       } catch (err) {
+        // في حال حظر النوافذ المنبثقة داخل WebView/APK ننتقل تلقائياً إلى signInWithRedirect
         if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
           try {
             const provider = new firebase.auth.GoogleAuthProvider();
@@ -4987,13 +4934,13 @@ div[style*="z-index: 2147483647"],
           } catch (redirectErr) {}
         }
         this.isSyncing = false;
-        this.statusType = 'info';
+        this.statusType = 'error';
         if (err && err.code === 'auth/popup-closed-by-user') {
           this.statusMessage = 'تم إلغاء نافذة تسجيل الدخول.';
         } else if (err && err.code === 'auth/unauthorized-domain') {
-          this.statusMessage = 'الحفظ المحلي مفعّل بالكامل على جهازك بدون الحاجة لتسجيل الدخول.';
+          this.statusMessage = 'يرجى تشغيل اللعبة عبر رابط مستضاف أو إضافة النطاق في إعدادات Firebase Auth.';
         } else {
-          this.statusMessage = 'الحفظ المحلي مفعّل بالكامل — تقدمك محفوظ بأمان على جهازك.';
+          this.statusMessage = 'تعذر إكمال تسجيل الدخول. تأكد من الاتصال بالإنترنت.';
         }
         this.refreshUI();
       }
@@ -5012,9 +4959,7 @@ div[style*="z-index: 2147483647"],
     },
 
     scheduleAutoSave() {
-      if (!this.user) return;
-      this.saveLocalCloudBackup(this.user.uid);
-      if (!this.db || !navigator.onLine) return;
+      if (!this.user || !this.db || !navigator.onLine) return;
       clearTimeout(this.autoSaveTimer);
       this.autoSaveTimer = setTimeout(() => {
         this.uploadProgressToCloud(true);
@@ -5085,16 +5030,12 @@ div[style*="z-index: 2147483647"],
       };
     },
 
-    // مزامنة سحابية آمنة مع مهلة زمنية قصيرة ونسخ احتياطي محلي فوري دون رسائل خطأ مزعجة
     async syncWithCloud(isManual = false) {
-      if (!this.user) return;
-      this.saveLocalCloudBackup(this.user.uid);
-
-      if (!this.db || !navigator.onLine) {
+      if (!this.user || !this.db) return;
+      if (!navigator.onLine) {
         this.isSyncing = false;
-        this.lastSyncTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-        this.statusType = 'success';
-        this.statusMessage = `تقدمك محفوظ بأمان على الجهاز (${this.lastSyncTime}) — جاهز للمزامنة تلقائياً.`;
+        this.statusType = 'info';
+        this.statusMessage = 'أنت في وضع الأوفلاين — سيتم المزامنة تلقائياً فور عودة الإنترنت.';
         this.refreshUI();
         return;
       }
@@ -5108,13 +5049,9 @@ div[style*="z-index: 2147483647"],
         }
 
         const docRef = this.db.collection('players').doc(this.user.uid);
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error('sync_timeout')), 6000)
-        );
+        const snap = await docRef.get();
 
-        const snap = await Promise.race([docRef.get(), timeoutPromise]);
-
-        if (snap && snap.exists && snap.data() && snap.data().progress) {
+        if (snap.exists && snap.data() && snap.data().progress) {
           const cloudProgress = snap.data().progress;
           GameState.progress = this.mergeProgress(GameState.progress, cloudProgress);
           SoundEngine.enabled = GameState.progress.settings.sound;
@@ -5122,39 +5059,30 @@ div[style*="z-index: 2147483647"],
           GameState.save(true);
         }
 
-        await Promise.race([
-          docRef.set({
-            uid: this.user.uid,
-            email: this.user.email || '',
-            displayName: this.user.displayName || '',
-            photoURL: this.user.photoURL || '',
-            progress: JSON.parse(JSON.stringify(GameState.progress)),
-            updatedAt: new Date().toISOString()
-          }, { merge: true }),
-          timeoutPromise
-        ]);
+        await docRef.set({
+          uid: this.user.uid,
+          email: this.user.email || '',
+          displayName: this.user.displayName || '',
+          photoURL: this.user.photoURL || '',
+          progress: JSON.parse(JSON.stringify(GameState.progress)),
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
 
-        this.saveLocalCloudBackup(this.user.uid);
         this.isSyncing = false;
         this.lastSyncTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
         this.statusType = 'success';
-        this.statusMessage = `تمت المزامنة السحابية بنجاح (${this.lastSyncTime}) ✓`;
+        this.statusMessage = `تمت المزامنة بنجاح (${this.lastSyncTime})`;
         this.refreshUI();
       } catch (e) {
-        // حفظ محلي فوري مع حالة مستقرة وإعادة محاولة تلقائية بالخلفية دون إظهار رسالة خطأ حمراء
-        this.saveLocalCloudBackup(this.user.uid);
         this.isSyncing = false;
-        this.lastSyncTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-        this.statusType = 'success';
-        this.statusMessage = `تم حفظ النسخة الاحتياطية بنجاح (${this.lastSyncTime}) — اللعب مستمر بسلاسة.`;
+        this.statusType = 'error';
+        this.statusMessage = 'تعذر الوصول للسحابة حالياً — اللعب مستمر أوفلاين بدون مشاكل.';
         this.refreshUI();
       }
     },
 
     async uploadProgressToCloud(isAuto = false) {
-      if (!this.user) return;
-      this.saveLocalCloudBackup(this.user.uid);
-      if (!this.db || !navigator.onLine) return;
+      if (!this.user || !this.db || !navigator.onLine) return;
       try {
         const docRef = this.db.collection('players').doc(this.user.uid);
         await docRef.set({
@@ -5169,7 +5097,7 @@ div[style*="z-index: 2147483647"],
         this.lastSyncTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
         if (!isAuto) {
           this.statusType = 'success';
-          this.statusMessage = `تم حفظ التقدم سحابياً (${this.lastSyncTime}) ✓`;
+          this.statusMessage = `تم حفظ التقدم سحابياً (${this.lastSyncTime})`;
           this.refreshUI();
         }
       } catch (e) {}
@@ -5183,42 +5111,40 @@ div[style*="z-index: 2147483647"],
         const name = this.user.displayName || 'لاعب كروستيك';
         const email = this.user.email || '';
         const avatar = this.user.photoURL
-          ? `<img src="${this.user.photoURL}" alt="" style="width:42px;height:42px;" class="rounded-full border-2 border-emerald-400 object-cover flex-shrink-0" />`
-          : `<div style="width:42px;height:42px;background:linear-gradient(135deg,#059669,#0d9488);" class="rounded-full text-white flex items-center justify-center font-black text-base flex-shrink-0 shadow-sm">${name.charAt(0)}</div>`;
+          ? `<img src="${this.user.photoURL}" alt="" class="w-10 h-10 rounded-full border border-emerald-300 object-cover" />`
+          : `<div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-base">${name.charAt(0)}</div>`;
 
         return `
-          <div class="p-3.5 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700 space-y-2.5">
+          <div class="p-3.5 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
                 ${avatar}
                 <div class="min-w-0">
-                  <div class="text-xs font-black text-emerald-800 dark:text-emerald-200 truncate flex items-center gap-1.5">
+                  <div class="text-xs font-black text-emerald-900 dark:text-emerald-200 truncate flex items-center gap-1.5">
                     <span>☁️ الحفظ السحابي مفعّل</span>
                   </div>
-                  <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${name}</div>
-                  ${email ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 truncate" dir="ltr">${email}</div>` : ''}
+                  <div class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">${name}</div>
+                  ${email ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate" dir="ltr">${email}</div>` : ''}
                 </div>
               </div>
-              <span style="background:${online ? 'linear-gradient(135deg,#059669,#10b981)' : 'linear-gradient(135deg,#d97706,#f59e0b)'};color:#ffffff;"
-                class="px-2.5 py-0.5 rounded-full text-[10px] font-black flex-shrink-0 shadow-xs">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${online ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'} shrink-0">
                 ${online ? 'متصل' : 'أوفلاين'}
               </span>
             </div>
 
             ${this.statusMessage ? `
-              <div class="text-[11px] font-extrabold px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800/90 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800">
+              <div class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl ${this.statusType === 'error' ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200' : 'bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300'}">
                 ${this.statusMessage}
               </div>
             ` : ''}
 
             <div class="flex items-center gap-2 pt-0.5">
               <button onclick="CloudSyncManager.syncWithCloud(true)" ${this.isSyncing ? 'disabled' : ''}
-                style="background: linear-gradient(135deg, #059669 0%, #0d9488 100%); color: #ffffff;"
-                class="flex-1 py-2 px-3 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition hover:opacity-95">
+                class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs flex items-center justify-center gap-1.5 transition">
                 <span>${this.isSyncing ? '⏳ جارٍ المزامنة...' : '🔄 مزامنة الآن'}</span>
               </button>
               <button onclick="CloudSyncManager.signOut()"
-                class="py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 font-black text-xs transition">
+                class="py-2 px-3 rounded-xl bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-bold text-xs transition">
                 خروج
               </button>
             </div>
@@ -5227,20 +5153,19 @@ div[style*="z-index: 2147483647"],
       }
 
       return `
-        <div class="p-3.5 rounded-2xl bg-purple-50/90 dark:bg-slate-700/60 border border-purple-200 dark:border-slate-600 space-y-2.5">
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-black text-purple-900 dark:text-slate-100">☁️ الحفظ السحابي والمزامنة</span>
-            <span style="background:${online ? '#dbeafe' : '#fef3c7'};color:${online ? '#1d4ed8' : '#b45309'};"
-              class="text-[10px] font-black px-2.5 py-0.5 rounded-full">
+            <span class="text-xs font-black text-slate-800 dark:text-slate-100">☁️ الحفظ السحابي والمزامنة</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${online ? 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300'}">
               ${online ? 'متاح للمزامنة' : 'وضع الأوفلاين'}
             </span>
           </div>
-          <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-[11px] text-slate-500 dark:text-slate-300 leading-relaxed">
             اربط حسابك في Google لحفظ مراحلك ونجومك تلقائياً واستعادتها على أي جهاز. تعمل اللعبة بدون إنترنت بالكامل حتى دون تسجيل الدخول.
           </p>
 
           ${this.statusMessage ? `
-            <div class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800 text-purple-800 dark:text-purple-200 border border-purple-200 dark:border-slate-600">
+            <div class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl ${this.statusType === 'error' ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200' : 'bg-sky-50 text-sky-700 dark:bg-slate-800 dark:text-sky-300'}">
               ${this.statusMessage}
             </div>
           ` : ''}
