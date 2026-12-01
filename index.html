@@ -3366,7 +3366,7 @@ body{background:#101a35!important;color:var(--ca-ink);font-family:'Cairo','Tajaw
             <button class="ca-player" onclick="GameController.openLevelsInfoModal()" aria-label="معلومات المستوى">
               <span class="ca-avatar">🧑‍🚀</span><span class="ca-player-meta"><b>مستكشف الكلمات</b><small>المستوى ${lvlInfo.level || 1} · ${lvlInfo.title || 'مغامر'}</small><i><u style="width:${Math.max(5, Math.min(100, lvlInfo.progress || completionPct))}%"></u></i></span>
             </button>
-            <div class="ca-resources"><span class="ca-resource coin">🪙 <b>${(prog.coins ?? prog.hints ?? 0).toLocaleString('en-US')}</b></span><span class="ca-resource gem">💎 <b>${totalStars}</b></span><button type="button" class="ca-settings" onclick="GameController.openSettings()" title="الإعدادات" aria-label="فتح الإعدادات">⚙️</button></div>
+            <div class="ca-resources"><span class="ca-resource coin">🪙 <b>${(prog.coins ?? prog.hints ?? 0).toLocaleString('en-US')}</b></span><span class="ca-resource gem">⭐ <b>${totalStars}</b></span><button type="button" class="ca-settings" onclick="GameController.openSettings()" title="الإعدادات" aria-label="فتح الإعدادات">⚙️</button></div>
           </header>
           <div class="ca-city-home" dir="rtl">
             <div class="ca-city-sky">
@@ -5347,6 +5347,63 @@ body{background:#101a35!important;color:var(--ca-ink);font-family:'Cairo','Tajaw
   @media (max-width: 380px) {
     #app > .ca-home-fixed-hud { min-height: 66px !important; padding: 7px 9px !important; }
     #app > .ca-city-home { padding-top: calc(66px + env(safe-area-inset-top, 0px)) !important; }
+  }
+</style>
+
+
+<style id="crostic-opaque-fixed-header">
+  /*
+   * إصلاح تداخل محتوى الصفحة خلف الشريط العلوي:
+   * تغطية مساحة safe-area أيضاً بخلفية معتمة، وإلغاء تأثير الزجاج الشفاف.
+   */
+  #app > .ca-home-fixed-hud,
+  #app .ca-home-fixed-hud {
+    position: fixed !important;
+    top: 0 !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    z-index: 2147483647 !important;
+    box-sizing: border-box !important;
+    min-height: calc(70px + env(safe-area-inset-top, 0px)) !important;
+    height: calc(70px + env(safe-area-inset-top, 0px)) !important;
+    padding-top: calc(9px + env(safe-area-inset-top, 0px)) !important;
+    padding-right: 14px !important;
+    padding-bottom: 9px !important;
+    padding-left: 14px !important;
+    background-color: #4938a9 !important;
+    background-image: linear-gradient(110deg, #4938a9 0%, #6551d5 58%, #287fbc 100%) !important;
+    opacity: 1 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+  }
+
+  /* لا تسمح لأي زخرفة أو عنصر من الصفحة بالظهور فوق خلفية الشريط. */
+  #app > .ca-home-fixed-hud > *,
+  #app .ca-home-fixed-hud > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  #app > .ca-city-home {
+    padding-top: calc(70px + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  @media (max-width: 380px) {
+    #app > .ca-home-fixed-hud,
+    #app .ca-home-fixed-hud {
+      min-height: calc(66px + env(safe-area-inset-top, 0px)) !important;
+      height: calc(66px + env(safe-area-inset-top, 0px)) !important;
+      padding-top: calc(7px + env(safe-area-inset-top, 0px)) !important;
+      padding-right: 9px !important;
+      padding-bottom: 7px !important;
+      padding-left: 9px !important;
+    }
+    #app > .ca-city-home {
+      padding-top: calc(66px + env(safe-area-inset-top, 0px)) !important;
+    }
   }
 </style>
 
