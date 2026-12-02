@@ -1,14 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>كروستيك العربية | CROSTIC ARABIC — لعبة فك الكلمات والعبارات السرية</title>
-  <!-- خطوط عربية عصرية فائقة الجمال (Cairo + Tajawal + Readex Pro + Outfit) مع بدائل أوفلاين متناغمة -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Readex+Pro:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <!-- نظام خطوط أوفلاين متناغم 100% دون الحاجة لاتصال بالإنترنت -->
   <!-- تنسيقات مدمجة بالكامل للعمل بدون إنترنت 100% (Offline Ready) -->
   <style>
 /* === Offline Embedded Tailwind CSS Base & Utilities === */
@@ -1254,11 +1250,52 @@ div[style*="z-index: 2147483647"],
 }
   </style>
 <!-- تم إزالة تسجيل Service Worker لتوافق كامل مع تطبيقات APK الأوفلاين -->
-  <!-- Firebase Compat SDKs (متوافقة 100% مع العمل الأوفلاين وبدون أخطاء في حال انقطاع الإنترنت) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+  <!-- محمّل Firebase غير الحاجب (Non-Blocking Offline-Safe Loader): لا يعطل تشغيل اللعبة أوفلاين أبداً ويُفعّل تسجيل دخول Google والمزامنة السحابية فور توفر الإنترنت -->
+  <script>
+    window.__firebaseSdkReady = false;
+    window.__loadFirebaseOfflineSafe = function(onReady) {
+      if (typeof window.firebase !== 'undefined' && typeof window.firebase.auth === 'function') {
+        window.__firebaseSdkReady = true;
+        if (typeof onReady === 'function') onReady();
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return;
+      }
+      if (window.__firebaseLoadingStarted) {
+        if (typeof onReady === 'function') {
+          window.__firebaseReadyCallbacks = window.__firebaseReadyCallbacks || [];
+          window.__firebaseReadyCallbacks.push(onReady);
+        }
+        return;
+      }
+      window.__firebaseLoadingStarted = true;
+      window.__firebaseReadyCallbacks = typeof onReady === 'function' ? [onReady] : [];
+      var sdks = [
+        'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
+        'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
+        'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js',
+        'https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js'
+      ];
+      var idx = 0;
+      function loadNext() {
+        if (idx >= sdks.length) {
+          window.__firebaseSdkReady = true;
+          var cbs = window.__firebaseReadyCallbacks || [];
+          window.__firebaseReadyCallbacks = [];
+          cbs.forEach(function(cb) { try { cb(); } catch (e) {} });
+          return;
+        }
+        var s = document.createElement('script');
+        s.src = sdks[idx++];
+        s.async = true;
+        s.onload = loadNext;
+        s.onerror = function() { window.__firebaseLoadingStarted = false; };
+        document.head.appendChild(s);
+      }
+      loadNext();
+    };
+  </script>
 
 <style id="category-adventure-map-style">
 /* ورقة المغامرة — تستخدم في خريطة كل فئة، مع ألوان الفئة في نقاط المراحل */
@@ -4791,8 +4828,10 @@ body{background:#101a35!important;color:var(--ca-ink);font-family:'Cairo','Tajaw
     },
 
     init() {
+      this.audio.preload = 'none';
       this.audio.loop = true;
       this.audio.volume = 0.35;
+      this.audio.addEventListener('error', () => { this.unavailable = true; });
 
       ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
         document.addEventListener(evt, () => {
@@ -4808,6 +4847,7 @@ body{background:#101a35!important;color:var(--ca-ink);font-family:'Cairo','Tajaw
     },
 
     play() {
+      if (this.unavailable) return;
       this.audio.play().then(() => {
         this.started = true;
       }).catch(() => {});
@@ -4959,9 +4999,27 @@ body{background:#101a35!important;color:var(--ca-ink);font-family:'Cairo','Tajaw
     },
 
     init() {
+      if (!this._listenersBound) {
+        this._listenersBound = true;
+        window.addEventListener('online', () => {
+          if (!this.isAvailable && typeof window.__loadFirebaseOfflineSafe === 'function') {
+            window.__loadFirebaseOfflineSafe(() => this.init());
+          } else if (this.user) {
+            this.syncWithCloud(false);
+          } else {
+            this.refreshUI();
+          }
+        });
+        window.addEventListener('offline', () => {
+          this.refreshUI();
+        });
+      }
       try {
         if (typeof window === 'undefined' || typeof window.firebase === 'undefined') {
           this.isAvailable = false;
+          if (typeof window.__loadFirebaseOfflineSafe === 'function' && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+            window.__loadFirebaseOfflineSafe(() => this.init());
+          }
           return;
         }
         if (!firebase.apps.length) {
@@ -5008,16 +5066,7 @@ body{background:#101a35!important;color:var(--ca-ink);font-family:'Cairo','Tajaw
         this.isAvailable = false;
       }
 
-      window.addEventListener('online', () => {
-        if (this.user) {
-          this.syncWithCloud(false);
-        } else {
-          this.refreshUI();
-        }
-      });
-      window.addEventListener('offline', () => {
-        this.refreshUI();
-      });
+
     },
 
     refreshUI() {
@@ -5035,7 +5084,20 @@ body{background:#101a35!important;color:var(--ca-ink);font-family:'Cairo','Tajaw
         this.refreshUI();
         return;
       }
+      if ((!this.isAvailable || !this.auth) && typeof window.__loadFirebaseOfflineSafe === 'function') {
+        this.isSyncing = true;
+        this.statusType = 'info';
+        this.statusMessage = 'جارٍ تجهيز خدمة تسجيل الدخول عبر Google...';
+        this.refreshUI();
+        await new Promise((resolve) => {
+          let done = false;
+          const finish = () => { if (!done) { done = true; resolve(); } };
+          window.__loadFirebaseOfflineSafe(() => { this.init(); finish(); });
+          setTimeout(finish, 5000);
+        });
+      }
       if (!this.isAvailable || !this.auth) {
+        this.isSyncing = false;
         this.statusType = 'error';
         this.statusMessage = 'تعذر تحميل خدمة Google حالياً. تأكد من اتصالك بالإنترنت وأعد المحاولة.';
         this.refreshUI();
@@ -5311,13 +5373,7 @@ body{background:#101a35!important;color:var(--ca-ink);font-family:'Cairo','Tajaw
   CloudSyncManager.init();
   NotificationManager.init();
 </script>
-<script>
-  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
-</script>
+<!-- تم تعطيل Service Worker الخارجي لضمان العمل أوفلاين بنسبة 100% -->
 
 <style id="crostic-home-fixed-primary-header">
   /* The home HUD is a true application-level header, outside the scrolling city scene. */
